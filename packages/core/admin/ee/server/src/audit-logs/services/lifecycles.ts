@@ -130,12 +130,7 @@ const createAuditLogsLifecycleService = (strapi: Core.Strapi) => {
       // Handle license being updated
       if (!state.eeUpdateUnsubscribe) {
         // @ts-expect-error- update event hub to receive callback argument
-        state.eeUpdateUnsubscribe = strapi.eventHub.on('ee.update', () => {
-          // Recreate the service to use the new license info
-          this.destroy();
-          this.register();
-        });
-      }
+          }
 
       // Handle license being disabled
       // @ts-expect-error- update event hub to receive callback argument
