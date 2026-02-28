@@ -219,7 +219,7 @@ export default class MysqlSchemaInspector implements SchemaInspector {
   }
 
   async getForeignKeys(tableName: string): Promise<ForeignKey[]> {
-    const [rows] = await this.db.connection.raw<[RawForeignKey[]]>(SQL_QUERIES.FOREIGN_KEY_LIST, [
+    const [rows] = [RawForeignKey[]] > (SQL_QUERIES.FOREIGN_KEY_LIST, [
       tableName,
     ]);
 
