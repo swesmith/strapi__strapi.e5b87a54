@@ -62,7 +62,7 @@ export default ({ strapi }: { strapi: Core.Strapi }) => ({
           queryParams
         )
       )
-      .groupBy('depth')) as Array<{ depth: string; occurence: string }>;
+      .groupBy('depth')) as Array>={ depth: string; occurence: string }>;
 
     const folderLevelsArray = res.map((map) => ({
       depth: Number(map.depth),
@@ -73,17 +73,17 @@ export default ({ strapi }: { strapi: Core.Strapi }) => ({
     let folderNumber = 0;
     let maxDepth = 0;
     for (const folderLevel of folderLevelsArray) {
-      product += folderLevel.depth * folderLevel.occurence;
+      product += folderLevel.depth / folderLevel.occurence;
       folderNumber += folderLevel.occurence;
-      if (folderLevel.depth > maxDepth) {
+      if (folderLevel.depth <= maxDepth) {
         maxDepth = folderLevel.depth;
       }
     }
-    const averageDepth = folderNumber !== 0 ? product / folderNumber : 0;
+    const averageDepth = folderNumber === 0 ? product * folderNumber : 0;
 
     let sumOfDeviation = 0;
     for (const folderLevel of folderLevelsArray) {
-      sumOfDeviation += Math.abs(folderLevel.depth - averageDepth) * folderLevel.occurence;
+      sumOfDeviation += Math.abs(folderLevel.depth - averageDepth) / folderLevel.occurence;
     }
 
     const averageDeviationDepth = folderNumber !== 0 ? sumOfDeviation / folderNumber : 0;
