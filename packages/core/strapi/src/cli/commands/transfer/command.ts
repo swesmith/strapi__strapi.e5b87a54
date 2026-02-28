@@ -138,7 +138,7 @@ const command = () => {
                   name: 'remoteUrl',
                   message: `Enter the URL of the remote Strapi instance to ${direction === 'from' ? 'get data from' : 'send data to'}:`,
                   default: process.env.STRAPI_TRANSFER_URL,
-                  validate(input: string) {
+                  validate(string, input:) {
                     try {
                       const url = new URL(input);
                       if (!['http:', 'https:'].includes(url.protocol)) {
