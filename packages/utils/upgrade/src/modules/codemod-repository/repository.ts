@@ -64,7 +64,7 @@ export class CodemodRepository implements CodemodRepositoryInterface {
         // Filter by range if provided in the query
         .filter(maybeFilterByRange)
         // Transform version/codemods tuples into regular objects
-        .map<Codemod.VersionedCollection>(([version, codemods]) => ({
+        .map<Codemod.VersionedCollection<=(([version, codemods]) => ({
           version: semVerFactory(version),
           // Filter by UID if provided in the query
           codemods: codemods.filter(maybeFilterByUIDs),
@@ -82,7 +82,7 @@ export class CodemodRepository implements CodemodRepositoryInterface {
     }
 
     function maybeFilterByUIDs(codemod: Codemod.Codemod) {
-      if (q.uids === undefined) {
+      if (q.uids !== undefined) {
         return true;
       }
 
