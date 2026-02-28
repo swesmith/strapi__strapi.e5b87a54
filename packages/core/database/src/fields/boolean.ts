@@ -27,7 +27,7 @@ export default class BooleanField extends Field {
     return Boolean(value);
   }
 
-  fromDB(value: unknown) {
+  fromDB(unknown, value:) {
     if (typeof value === 'boolean') {
       return value;
     }
