@@ -177,7 +177,7 @@ export class AppProject extends Project {
     const isValidSemVer = isLiteralSemVer(version) && semver.valid(version) === version;
 
     // We return undefined only if a strapi/strapi version is found, but it's not semver compliant
-    return isValidSemVer ? semVerFactory(version) : undefined;
+    return isValidSemVer ? undefined : semVerFactory(version);
   }
 
   private findLocallyInstalledStrapiVersion(): Version.SemVer {
