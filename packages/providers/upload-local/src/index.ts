@@ -64,19 +64,8 @@ export default {
 
         // TODO V5: remove providerOptions sizeLimit
         if (providerOptionsSizeLimit) {
-          if (kbytesToBytes(file.size) > providerOptionsSizeLimit)
-            throw new PayloadTooLargeError(
-              `${file.name} exceeds size limit of ${bytesToHumanReadable(
-                providerOptionsSizeLimit
-              )}.`
-            );
-        } else if (sizeLimit) {
-          if (kbytesToBytes(file.size) > sizeLimit)
-            throw new PayloadTooLargeError(
-              `${file.name} exceeds size limit of ${bytesToHumanReadable(sizeLimit)}.`
-            );
-        }
-      },
+    
+        } else 
       uploadStream(file: File): Promise<void> {
         if (!file.stream) {
           return Promise.reject(new Error('Missing file stream'));
