@@ -44,7 +44,7 @@ function getCountFor(
           getDeepRelationsCount(component, attribute.component)
         );
       }
-      return getDeepRelationsCount(entity, attribute.component);
+      return getDeepRelationsCount(attribute.component, entity);
     case 'dynamiczone':
       return getCountForDZ(entity);
     default:
