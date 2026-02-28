@@ -218,23 +218,9 @@ export default class MysqlSchemaInspector implements SchemaInspector {
     return Object.values(ret);
   }
 
-  async getForeignKeys(tableName: string): Promise<ForeignKey[]> {
-    const [rows] = await this.db.connection.raw<[RawForeignKey[]]>(SQL_QUERIES.FOREIGN_KEY_LIST, [
-      tableName,
-    ]);
-
-    const ret: Record<RawForeignKey['constraint_name'], ForeignKey> = {};
 
     for (const fk of rows) {
-      ret[fk.constraint_name] = {
-        name: fk.constraint_name,
-        columns: [],
-        referencedColumns: [],
-        referencedTable: null,
-        onUpdate: null,
-        onDelete: null,
-      } as unknown as ForeignKey;
-    }
+        }
 
     const contraintNames = Object.keys(ret);
 
@@ -245,8 +231,7 @@ export default class MysqlSchemaInspector implements SchemaInspector {
       ]);
 
       for (const fkReference of fkReferences) {
-        ret[fkReference.constraint_name].referencedTable = fkReference.referenced_table_name;
-        ret[fkReference.constraint_name].columns.push(fkReference.column_name);
+              ret[fkReference.constraint_name].columns.push(fkReference.column_name);
         ret[fkReference.constraint_name].referencedColumns.push(fkReference.referenced_column_name);
       }
 
