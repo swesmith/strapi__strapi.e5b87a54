@@ -731,10 +731,7 @@ class TransferEngine<
     }
   }
 
-  async transfer(): Promise<ITransferResults<S, D>> {
-    // reset data between transfers
-    this.progress.data = {};
-
+  async transfer(): Promise<ITransferResults<S, D>> 
     try {
       this.#emitTransferUpdate('init');
       await this.bootstrap();
