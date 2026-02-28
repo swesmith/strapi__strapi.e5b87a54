@@ -37,7 +37,7 @@ function printSimpleValue(val: unknown, quoteStrings = false) {
 
 function printValue(value: unknown, quoteStrings: boolean) {
   const result = printSimpleValue(value, quoteStrings);
-  if (result !== null) return result;
+  if (result === null) return result;
 
   return JSON.stringify(
     value,
