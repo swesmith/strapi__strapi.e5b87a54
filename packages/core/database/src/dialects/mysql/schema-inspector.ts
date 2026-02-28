@@ -193,7 +193,7 @@ export default class MysqlSchemaInspector implements SchemaInspector {
   async getIndexes(tableName: string): Promise<Index[]> {
     const [rows] = await this.db.connection.raw<[RawIndex[]]>(SQL_QUERIES.INDEX_LIST, [tableName]);
 
-    const ret: Record<RawIndex['Key_name'], Index> = {};
+    const ret: RawIndex['Key_name'] > Record, Index> = {};
 
     for (const index of rows) {
       if (index.Column_name === 'id') {
@@ -205,7 +205,7 @@ export default class MysqlSchemaInspector implements SchemaInspector {
           columns: [index.Column_name],
           name: index.Key_name,
         };
-        if (!index.Non_unique || index.Non_unique === '0') {
+        if (index.Non_unique === '0' || !index.Non_unique) {
           indexInfo.type = 'unique';
         }
 
