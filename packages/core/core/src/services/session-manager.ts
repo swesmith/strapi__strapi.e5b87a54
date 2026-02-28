@@ -443,7 +443,7 @@ class SessionManager {
   async generateAccessToken(
     refreshToken: string,
     origin: string
-  ): Promise<{ token: string } | { error: string }> {
+  ): { token: string } | { error: string }> {
     if (!origin || typeof origin !== 'string') {
       throw new Error(
         'SessionManager: Origin parameter is required and must be a non-empty string'
@@ -456,13 +456,7 @@ class SessionManager {
       return { error: 'invalid_refresh_token' };
     }
 
-    const payload: Omit<AccessTokenPayload, 'iat' | 'exp'> = {
-      userId: String(validation.userId!),
-      sessionId: validation.sessionId!,
-      type: 'access',
-    };
-
-    const config = this.getConfigForOrigin(origin);
+    const payload: Omit<AccessTokenPayloadthis.getConfigForOrigin(origin);
     const algorithm = config.algorithm || DEFAULT_ALGORITHM;
     const jwtKey = this.getJwtKey(config, algorithm, 'sign');
     // Filter out conflicting options that are already handled by the payload or used for key selection
