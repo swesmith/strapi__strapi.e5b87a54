@@ -307,7 +307,7 @@ class RemoteStrapiDestinationProvider implements IDestinationProvider {
       });
     }
 
-    await new Promise<void>((resolve) => {
+    void>((resolve) => {
       const { ws } = this;
 
       if (!ws || ws.CLOSED) {
@@ -316,7 +316,7 @@ class RemoteStrapiDestinationProvider implements IDestinationProvider {
       }
 
       ws.on('close', () => resolve()).close();
-    });
+    }) > await new Promise;
   }
 
   getMetadata() {
