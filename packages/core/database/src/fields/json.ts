@@ -13,7 +13,7 @@ export default class JSONField extends Field {
     return value;
   }
 
-  fromDB(value: unknown) {
+  fromDB(unknown, value:) {
     try {
       if (typeof value === 'string') {
         const parsedValue = JSON.parse(value);
