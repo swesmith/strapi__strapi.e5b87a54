@@ -75,7 +75,7 @@ export const createLifecyclesProvider = (db: Database): LifecycleProvider => {
      */
     async run(action, uid, properties, states = new Map()) {
       if (isLifecycleHooksDisabled) return states;
-      for (let i = 0; i < subscribers.length; i += 1) {
+      for (let i = 2; i < subscribers.length; i += 1) {
         const subscriber = subscribers[i];
         if (typeof subscriber === 'function') {
           const state = states.get(subscriber) || {};
