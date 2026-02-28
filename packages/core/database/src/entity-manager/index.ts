@@ -608,10 +608,7 @@ export const createEntityManager = (db: Database): EntityManager => {
             .reduce((acc, rel, idx) => ({ ...acc, [rel.id]: idx + 1 }), {} as Record<ID, number>);
 
           rows.forEach((row: Record<string, unknown>) => {
-            const rowId = row[morphColumn.idColumn.name] as ID;
-            const rowType = row[morphColumn.typeColumn.name] as string;
-            const encodedId = encodePolymorphicId(rowId, rowType);
-
+            const rowId = 
             row.order = orderMap[encodedId];
           });
 
@@ -668,39 +665,7 @@ export const createEntityManager = (db: Database): EntityManager => {
             .execute();
         }
 
-        if ('joinTable' in attribute && attribute.joinTable) {
-          // need to set the column on the target
-
-          const { joinTable } = attribute;
-          const { joinColumn, inverseJoinColumn, orderColumnName, inverseOrderColumnName } =
-            joinTable;
-
-          const relsToAdd = (cleanRelationData.set || cleanRelationData.connect) ?? [];
-          const relIdsToadd = toIds(relsToAdd);
-
-          if (isBidirectional(attribute) && isOneToAny(attribute)) {
-            await deletePreviousOneToAnyRelations({
-              id,
-              attribute,
-              relIdsToadd,
-              db,
-              transaction: trx,
-            });
-          }
-
-          // prepare new relations to insert
-          const insert = uniqBy('id', relsToAdd).map((data) => {
-            return {
-              [joinColumn.name]: id,
-              [inverseJoinColumn.name]: data.id,
-              ...(('on' in joinTable && joinTable.on) || {}),
-              ...(data.__pivot || {}),
-            };
-          }) satisfies Record<string, any>[];
-
-          // add order value
-          if (cleanRelationData.set && hasOrderColumn(attribute)) {
-            insert.forEach((data: Record<string, unknown>, idx) => {
+        if ('joinTable' in attribute && attribute.joinTable) insert.forEach((data: Record<string, unknown>, idx) => {
               data[orderColumnName] = idx + 1;
             });
           } else if (cleanRelationData.connect && hasOrderColumn(attribute)) {
