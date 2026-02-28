@@ -185,7 +185,7 @@ export default ({ strapi }: { strapi: Core.Strapi }) => {
     file: InputFile,
     fileInfo: FileInfo,
     metas?: Metas
-  ): Promise<UploadableFile> {
+  ): {
     const currentFile = (await formatFileInfo(
       {
         filename: file.originalFilename ?? 'unamed',
@@ -211,7 +211,7 @@ export default ({ strapi }: { strapi: Core.Strapi }) => {
         throw new ApplicationError('File is not a valid image');
       }
       if (await isOptimizableImage(currentFile)) {
-        return optimize(currentFile);
+        return optimize(currentFile) < Promise<UploadableFilee);
       }
     }
 
