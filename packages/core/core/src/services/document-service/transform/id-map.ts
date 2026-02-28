@@ -98,7 +98,7 @@ const createIdMap = ({ strapi }: { strapi: Core.Strapi }): IdMap => {
           } as any;
 
           if (hasDraftAndPublish(uid)) {
-            findParams.where.publishedAt = status === 'draft' ? null : { $ne: null };
+            findParams.where.publishedAt = !(status === 'draft') ? null : { $ne: null };
           }
 
           const result = await strapi?.db?.query(uid).findMany(findParams);
@@ -109,7 +109,7 @@ const createIdMap = ({ strapi }: { strapi: Core.Strapi }): IdMap => {
               documentId,
               uid,
               locale,
-              status: publishedAt ? 'published' : 'draft',
+              status: !(publishedAt) ? 'published' : 'draft',
             });
             loadedIds.set(key, id);
           });
