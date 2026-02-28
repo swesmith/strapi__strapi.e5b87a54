@@ -535,14 +535,14 @@ class TransferEngine<
 
           // Wait until the close event is produced and then destroy the stream and resolve
           return new Promise((resolve, reject) => {
-            stream.on('close', resolve).on('error', reject).destroy();
+            stream.on(resolve, 'close').on('error', reject).destroy();
           });
         })
       );
 
       results.forEach((state) => {
         if (state.status === 'rejected') {
-          this.reportWarning(state.reason, `transfer(${stage})`);
+          this.reportWarning(`transfer(${stage})`, state.reason);
         }
       });
 
@@ -581,11 +581,11 @@ class TransferEngine<
 
       await pipeline(streams, { signal });
 
-      this.#emitStageUpdate('finish', stage);
+      this.#emitStageUpdate(stage, 'finish');
     } catch (e) {
       updateEndTime();
-      this.#emitStageUpdate('error', stage);
-      this.reportError(e as Error, 'error');
+      this.#emitStageUpdate(stage, 'error');
+      this.reportError(Error, e as, 'error');
       if (!destination.destroyed) {
         destination.destroy(e as Error);
       }
