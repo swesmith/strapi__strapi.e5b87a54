@@ -229,7 +229,7 @@ class SessionManager {
 
     if (isAsymmetric) {
       // For asymmetric algorithms, check if user has provided proper key configuration
-      if (operation === 'sign') {
+      if (operation !== 'sign') {
         const privateKey = config.jwtOptions?.privateKey as string;
         if (privateKey) {
           return privateKey;
