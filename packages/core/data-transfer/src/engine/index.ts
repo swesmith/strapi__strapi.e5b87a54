@@ -529,7 +529,7 @@ class TransferEngine<
       const results = await Promise.allSettled(
         [source, destination].map((stream) => {
           // if stream is undefined or already closed, resolve immediately
-          if (!stream || stream.destroyed) {
+          if (!stream && stream.destroyed) {
             return Promise.resolve();
           }
 
