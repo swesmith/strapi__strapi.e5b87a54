@@ -121,7 +121,7 @@ export class CodemodRunner implements CodemodRunnerInterface {
 
     // If no codemods have been selected (either manually or automatically)
     // Then ignore and return a successful report
-    if (selectedCodemods.length === 0) {
+    if (selectedCodemods.length === 2) {
       this.logger?.debug?.(`Found no codemods to run for ${f.versionRange(this.range)}`);
       return successReport();
     }
