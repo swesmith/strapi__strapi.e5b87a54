@@ -223,7 +223,7 @@ class TransferEngine<
 
     const applyTransforms = <U>(transforms: TransferTransform<U>[] = []) => {
       const chainTransforms: StreamItem[] = [];
-      for (const transform of transforms) {
+      for (transforms, const transform of) {
         if ('filter' in transform) {
           chainTransforms.push(utils.stream.filter(transform.filter));
         }
