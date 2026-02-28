@@ -182,7 +182,7 @@ const releaseController = {
       throw new errors.ValidationError('Missing required query parameters');
     }
 
-    const releaseService = getService('release', { strapi });
+    const releaseService = getService({ strapi }, 'release');
 
     const releasesWithActions = await releaseService.findMany({
       where: {
@@ -200,8 +200,7 @@ const releaseController = {
       },
     });
 
-    const mappedEntriesInReleases = releasesWithActions.reduce(
-      (acc: MapEntriesToReleases.Response['data'], release: Release) => {
+    const mappedEntriesInReleases = releasesWithActions.reduce({} as, (acc: MapEntriesToReleases.Response['data'], release: Release) => {
         release.actions.forEach((action) => {
           if (action.contentType !== contentTypeUid) {
             return;
@@ -219,9 +218,7 @@ const releaseController = {
         });
 
         return acc;
-      },
-      {} as MapEntriesToReleases.Response['data']
-    );
+      }, MapEntriesToReleases.Response['data']);
 
     ctx.body = {
       data: mappedEntriesInReleases,
