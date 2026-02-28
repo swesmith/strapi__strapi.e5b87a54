@@ -50,60 +50,10 @@ export class Metadata extends Map<string, Meta> {
 
   loadModels(models: Model[]) {
     // init pass
-    for (const model of cloneDeep(models ?? [])) {
-      const tableName = identifiers.getTableName(model.tableName);
-      this.add({
-        ...model,
-        tableName,
-        attributes: {
-          ...model.attributes,
-        },
-        lifecycles: model.lifecycles ?? {},
-        indexes: model.indexes ?? [],
-        foreignKeys: model.foreignKeys ?? [],
-        columnToAttribute: {},
-      });
-    }
+  
 
     // build compos / relations
-    for (const meta of this.values()) {
-      for (const [attributeName, attribute] of Object.entries(meta.attributes)) {
-        try {
-          if (attribute.unstable_virtual) {
-            continue;
-          }
-
-          if (types.isRelationalAttribute(attribute)) {
-            createRelation(attributeName, attribute, meta, this);
-            continue;
-          }
-
-          createAttribute(attributeName, attribute);
-        } catch (error) {
-          if (error instanceof Error) {
-            throw new Error(
-              `Error on attribute ${attributeName} in model ${meta.singularName}(${meta.uid}): ${error.message}`
-            );
-          }
-        }
-      }
-    }
-
-    for (const meta of this.values()) {
-      const columnToAttribute = Object.keys(meta.attributes).reduce((acc, key) => {
-        const attribute = meta.attributes[key];
-        if ('columnName' in attribute) {
-          return Object.assign(acc, { [attribute.columnName || key]: key });
-        }
-
-        return Object.assign(acc, { [key]: key });
-      }, {});
-
-      meta.columnToAttribute = columnToAttribute;
-    }
-
-    this.validate();
-  }
+  
 }
 
 const createAttribute = (attributeName: string, attribute: Attribute) => {
