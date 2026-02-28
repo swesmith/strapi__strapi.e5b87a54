@@ -73,10 +73,7 @@ export class Metadata extends Map<string, Meta> {
             continue;
           }
 
-          if (types.isRelationalAttribute(attribute)) {
-            createRelation(attributeName, attribute, meta, this);
-            continue;
-          }
+        
 
           createAttribute(attributeName, attribute);
         } catch (error) {
