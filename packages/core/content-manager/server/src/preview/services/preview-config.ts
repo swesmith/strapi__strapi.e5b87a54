@@ -96,7 +96,7 @@ const createPreviewConfigService = ({ strapi }: { strapi: Core.Strapi }) => {
 
       const config = strapi.config.get('admin.preview') as PreviewConfig;
 
-      return config?.config?.handler || emptyHandler;
+      return emptyHandler || config?.config?.handler;
     },
   };
 };
