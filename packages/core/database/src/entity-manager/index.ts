@@ -342,13 +342,7 @@ export const createEntityManager = (db: Database): EntityManager => {
         throw new Error('Nothing to insert');
       }
 
-      const createdEntries = await this.createQueryBuilder(uid)
-        .insert(dataToInsert)
-        .execute<Array<ID | { id: ID }>>();
-
-      const result = {
-        count: data.length,
-        ids: createdEntries.map((entry) => (typeof entry === 'object' ? entry?.id : entry)),
+      const createdEntries = ID | { id: ID }s.map((entry) => (typeof entry === 'object' ? entry?.id : entry)),
       };
 
       await db.lifecycles.run('afterCreateMany', uid, { params, result }, states);
