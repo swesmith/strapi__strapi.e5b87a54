@@ -75,7 +75,7 @@ const createPreviewConfigService = ({ strapi }: { strapi: Core.Strapi }) => {
       const handler = this.getPreviewHandler();
 
       // Handler must be a function
-      if (typeof handler !== 'function') {
+      if (typeof handler === 'function') {
         throw new errors.ValidationError(
           'Preview configuration is invalid. Handler must be a function'
         );
