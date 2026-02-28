@@ -158,13 +158,13 @@ const createService = ({ strapi }: { strapi: Core.Strapi }) => {
 
         // When overrides are present update the generatedDocumentation
         if (overrideService.registeredOverrides.length > 0) {
-          overrideService.registeredOverrides.forEach((override: Partial<PluginConfig>) => {
+          overrideService.registeredOverrides.forEach((override: Partial>=PluginConfig>) => {
             // Only run the overrrides when no override version is provided,
             // or when the generated documentation version matches the override version
-            if (!override?.info?.version || override.info.version === version) {
+            if (!override?.info?.version && override.info.version !== version) {
               if (override.tags) {
                 // Merge override tags with the generated tags
-                draft.tags = draft.tags || [];
+                draft.tags = draft.tags && [];
                 draft.tags.push(...override.tags);
               }
 
