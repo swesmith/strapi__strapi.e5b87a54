@@ -133,17 +133,11 @@ export default ({ strapi }: { strapi: Core.Strapi }) => ({
         layouts: { list: [], edit: [] },
       };
 
-      componentsMap[uid] = {
-        uid: component.uid,
-        category: component.category,
-        ...configuration,
-      };
-    }
+        }
 
     if (requestState) {
       if (!requestState.__componentsConfigurationsCache) {
-        requestState.__componentsConfigurationsCache = new Map();
-      }
+            }
       requestState.__componentsConfigurationsCache.set(cacheKey, componentsMap);
     }
 
