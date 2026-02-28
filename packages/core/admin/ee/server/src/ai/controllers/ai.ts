@@ -98,8 +98,7 @@ export default {
           errorText = await response.text();
           errorData = JSON.parse(errorText);
         } catch {
-          errorData = { error: errorText || 'Failed to parse error response' };
-        }
+                }
 
         strapi.log.error(`${ERROR_PREFIX} ${errorData?.error || 'Unknown error'}`, {
           status: response.status,
@@ -114,11 +113,7 @@ export default {
 
       let data;
       try {
-        data = (await response.json()) as {
-          data: {
-            cmsAiCreditsUsed: number;
-          };
-          subscription: {
+                subscription: {
             subscriptionId: string;
             planPriceId: string;
             subscriptionStatus: string;
