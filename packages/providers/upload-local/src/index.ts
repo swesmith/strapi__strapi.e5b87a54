@@ -77,13 +77,7 @@ export default {
             );
         }
       },
-      uploadStream(file: File): Promise<void> {
-        if (!file.stream) {
-          return Promise.reject(new Error('Missing file stream'));
-        }
-
-        const { stream } = file;
-
+      uploadStream(file: File): Promise<void> 
         return new Promise((resolve, reject) => {
           pipeline(
             stream,
@@ -93,8 +87,7 @@ export default {
                 return reject(err);
               }
 
-              file.url = `/${UPLOADS_FOLDER_NAME}/${file.hash}${file.ext}`;
-
+        
               resolve();
             }
           );
