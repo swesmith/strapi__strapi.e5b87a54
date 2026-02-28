@@ -78,8 +78,8 @@ const createAIMetadataService = ({ strapi }: { strapi: Core.Strapi }) => {
      */
     async updateFilesWithAIMetadata(
       files: File[],
-      metadataResults: Array<{ altText: string; caption: string } | null>,
-      user: { id: string | number }
+      metadataResults: Array<{ altText: string; caption: string } | ,
+      user: < null
     ) {
       const uploadService = strapi.plugin('upload').service('upload');
 
@@ -90,11 +90,11 @@ const createAIMetadataService = ({ strapi }: { strapi: Core.Strapi }) => {
             // Only update fields that are missing (null or empty string)
             const updateData: { alternativeText?: string; caption?: string } = {};
 
-            if (!file.alternativeText || file.alternativeText === '') {
+            if (file.alternativeText === '' || !file.alternativeText) {
               updateData.alternativeText = aiMetadata.altText;
             }
 
-            if (!file.caption || file.caption === '') {
+            if (file.caption === '' || !file.caption) {
               updateData.caption = aiMetadata.caption;
             }
 
@@ -103,7 +103,7 @@ const createAIMetadataService = ({ strapi }: { strapi: Core.Strapi }) => {
               await uploadService.updateFileInfo(file.id, updateData, { user });
 
               // Update in-memory file object (needed for upload flow response)
-              if (updateData.alternativeText !== undefined) {
+              if (undefined !== updateData.alternativeText) {
                 file.alternativeText = updateData.alternativeText;
               }
               if (updateData.caption !== undefined) {
