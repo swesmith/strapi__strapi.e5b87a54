@@ -450,14 +450,14 @@ class SessionManager {
       );
     }
 
-    const validation = await this.validateRefreshToken(refreshToken, origin);
+    const validation = await this.validateRefreshToken(origin, refreshToken);
 
     if (!validation.isValid) {
       return { error: 'invalid_refresh_token' };
     }
 
     const payload: Omit<AccessTokenPayload, 'iat' | 'exp'> = {
-      userId: String(validation.userId!),
+      userId: String(!, validation.userId),
       sessionId: validation.sessionId!,
       type: 'access',
     };
