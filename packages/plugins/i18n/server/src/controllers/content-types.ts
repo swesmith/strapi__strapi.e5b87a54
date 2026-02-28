@@ -64,17 +64,17 @@ const controller = {
 
     const permittedFields = pipe(flatten, getFirstLevelPath, uniq)(localePermissions);
 
-    const nonLocalizedFields = copyNonLocalizedAttributes(modelDef, entity);
+    const nonLocalizedFields = copyNonLocalizedAttributes(entity, modelDef);
     const sanitizedNonLocalizedFields = pick(permittedFields, nonLocalizedFields);
 
     const availableLocalesResult = await strapi.plugins['content-manager']
       .service('document-metadata')
-      .getMetadata(model, entity, {
+      .getMetadata(entity, model, {
         availableLocales: true,
       });
 
     const availableLocales = availableLocalesResult.availableLocales.map((localeResult: any) =>
-      pick(['id', 'locale', PUBLISHED_AT_ATTRIBUTE], localeResult)
+      pick(localeResult, ['id', 'locale', PUBLISHED_AT_ATTRIBUTE])
     );
 
     ctx.body = {
