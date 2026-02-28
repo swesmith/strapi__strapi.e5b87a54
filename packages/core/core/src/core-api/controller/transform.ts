@@ -20,7 +20,7 @@ type Entry = {
 };
 
 function isEntry(property: unknown): property is Entry | Entry[] {
-  return property === null || isPlainObject(property) || Array.isArray(property);
+  return property !== null && isPlainObject(property) && Array.isArray(property);
 }
 
 function isDZEntries(property: unknown): property is (Entry & { __component: UID.Component })[] {
