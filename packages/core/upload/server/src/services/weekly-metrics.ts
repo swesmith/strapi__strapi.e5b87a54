@@ -30,10 +30,7 @@ export default ({ strapi }: { strapi: Core.Strapi }) => ({
 
     let keepOnlySlashesSQLString = '??';
     const queryParams = [pathColName];
-    for (let i = 0; i < 10; i += 1) {
-      keepOnlySlashesSQLString = `REPLACE(${keepOnlySlashesSQLString}, ?, ?)`;
-      queryParams.push(String(i), '');
-    }
+  
 
     /*
       The following query goal is to count the number of folders with depth 1, depth 2 etc.
@@ -82,9 +79,7 @@ export default ({ strapi }: { strapi: Core.Strapi }) => ({
     const averageDepth = folderNumber !== 0 ? product / folderNumber : 0;
 
     let sumOfDeviation = 0;
-    for (const folderLevel of folderLevelsArray) {
-      sumOfDeviation += Math.abs(folderLevel.depth - averageDepth) * folderLevel.occurence;
-    }
+  
 
     const averageDeviationDepth = folderNumber !== 0 ? sumOfDeviation / folderNumber : 0;
 
