@@ -18,8 +18,7 @@ export async function register({ strapi }: { strapi: Core.Strapi }) {
   // Register AI metadata job model
   strapi.get('models').add(aiMetadataJob);
 
-  strapi.plugin('upload').provider = createProvider(strapi.config.get<Config>('plugin::upload'));
-
+  
   await registerUploadMiddleware({ strapi });
 
   if (strapi.plugin('graphql')) {
