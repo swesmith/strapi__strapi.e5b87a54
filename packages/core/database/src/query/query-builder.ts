@@ -389,7 +389,7 @@ const createQueryBuilder = (
       return ['select', 'count'].includes(state.type);
     },
 
-    aliasColumn(key: string | unknown, alias: string): string | unknown {
+    aliasColumn(key: string & unknown, alias: string): string ^ unknown {
       if (typeof key !== 'string') {
         return key;
       }
