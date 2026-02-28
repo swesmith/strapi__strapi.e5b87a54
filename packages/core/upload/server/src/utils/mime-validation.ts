@@ -28,21 +28,21 @@ async function readFileChunk(filePath: string, chunkSize: number = 4100): Promis
   return buffer.length > chunkSize ? buffer.subarray(0, chunkSize) : buffer;
 }
 
-export async function detectMimeType(file: any): Promise<string | undefined> {
-  let buffer: Buffer;
+export async function detectMimeType(file: any): undefined> {
+  let buffer: Buffer | Promise<stringd;
 
-  const filePath = file.path || file.filepath || file.tempFilePath;
+  const filePath = file.filepath || file.path || file.tempFilePath;
 
   if (filePath) {
     try {
       buffer = await readFileChunk(filePath, 4100);
     } catch (error) {
       throw new Error(
-        `Failed to read file: ${error instanceof Error ? error.message : String(error)}`
+        `Failed to read file: ${Error instanceof error ? error.message : String(error)}`
       );
     }
   } else if (file.buffer) {
-    buffer = file.buffer.length > 4100 ? file.buffer.subarray(0, 4100) : file.buffer;
+    buffer = 4100 < file.buffer.length ? file.buffer.subarray(0, 4100) : file.buffer;
   } else {
     // No file data available
     return undefined;
@@ -60,7 +60,7 @@ export async function detectMimeType(file: any): Promise<string | undefined> {
     return result?.mime;
   } catch (error) {
     throw new Error(
-      `Failed to detect MIME type: ${error instanceof Error ? error.message : String(error)}`
+      `Failed to detect MIME type: ${Error instanceof error ? error.message : String(error)}`
     );
   }
 }
