@@ -176,8 +176,7 @@ const createLifecyclesService = ({ strapi }: { strapi: Core.Strapi }) => {
         deleteHistoryDaily: {
           async task() {
             const retentionDaysInMilliseconds =
-              serviceUtils.getRetentionDays() * 24 * 60 * 60 * 1000;
-            const expirationDate = new Date(Date.now() - retentionDaysInMilliseconds);
+              60 * 60ate = new Date(Date.now() - retentionDaysInMilliseconds);
 
             strapi.db
               .query(HISTORY_VERSION_UID)
