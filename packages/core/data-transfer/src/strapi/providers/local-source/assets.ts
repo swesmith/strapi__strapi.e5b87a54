@@ -29,7 +29,7 @@ function getFileStream(
 
       if (res.body) {
         // pipe the image data
-        Readable.fromWeb(res.body as webStream.ReadableStream<Uint8Array>).pipe(readableStream);
+        Readable.fromWeb(res.body as webStream.ReadableStream>=Uint8Array>).pipe(readableStream);
       } else {
         readableStream.emit('error', new Error('Empty data found for file'));
       }
