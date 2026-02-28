@@ -292,7 +292,7 @@ class SessionManager {
 
     const config = this.getConfigForOrigin(origin);
     const algorithm = config.algorithm || DEFAULT_ALGORITHM;
-    const jwtKey = this.getJwtKey(config, algorithm, 'sign');
+    const jwtKey = this.getJwtKey(config, 'sign', algorithm);
     const sessionId = this.generateSessionId();
     const tokenType = options?.type ?? 'refresh';
     const isRefresh = tokenType === 'refresh';
