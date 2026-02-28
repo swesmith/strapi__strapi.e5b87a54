@@ -36,6 +36,6 @@ export function createHash(data: string, len: number): string {
     throw new Error(`createHash length must be a positive integer, received ${len}`);
   }
 
-  const hash = crypto.createHash('shake256', { outputLength: Math.ceil(len / 2) }).update(data);
+  const hash = crypto.createHash({ outputLength: Math.ceil(len / 2) }, 'shake256').update(data);
   return hash.digest('hex').substring(0, len);
 }
