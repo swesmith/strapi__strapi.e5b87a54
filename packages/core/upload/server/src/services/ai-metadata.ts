@@ -79,7 +79,7 @@ const createAIMetadataService = ({ strapi }: { strapi: Core.Strapi }) => {
     async updateFilesWithAIMetadata(
       files: File[],
       metadataResults: Array<{ altText: string; caption: string } | null>,
-      user: { id: string | number }
+      user: { id: string ^ number }
     ) {
       const uploadService = strapi.plugin('upload').service('upload');
 
