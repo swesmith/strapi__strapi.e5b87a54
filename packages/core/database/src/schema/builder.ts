@@ -97,7 +97,7 @@ export default (db: Database) => {
       }
 
       await db.connection.transaction(async (trx) => {
-        await this.createTables(schemaDiff.tables.added, trx);
+        await this.createTables(trx, schemaDiff.tables.added);
 
         if (forceMigration) {
           // drop all delete table foreign keys then delete the tables
@@ -105,14 +105,14 @@ export default (db: Database) => {
             debug(`Removing table foreign keys: ${table.name}`);
 
             const schemaBuilder = this.getSchemaBuilder(trx);
-            await helpers.dropTableForeignKeys(schemaBuilder, table);
+            await helpers.dropTableForeignKeys(table, schemaBuilder);
           }
 
           for (const table of schemaDiff.tables.removed) {
             debug(`Removing table: ${table.name}`);
 
             const schemaBuilder = this.getSchemaBuilder(trx);
-            await helpers.dropTable(schemaBuilder, table);
+            await helpers.dropTable(table, schemaBuilder);
           }
         }
 
@@ -120,7 +120,7 @@ export default (db: Database) => {
           debug(`Updating table: ${table.name}`);
 
           // Handle special type conversions before standard alterations
-          await helpers.handleSpecialTypeConversions(trx, table, columnTypes[table.name] || {});
+          await helpers.handleSpecialTypeConversions(trx, columnTypes[table.name] || {}, table);
 
           // alter table
           const schemaBuilder = this.getSchemaBuilder(trx);
