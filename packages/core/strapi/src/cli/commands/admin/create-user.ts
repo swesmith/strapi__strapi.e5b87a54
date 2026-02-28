@@ -100,7 +100,7 @@ async function createAdmin({ email, password, firstname, lastname }: CmdOptions)
     lastname,
     isActive: true,
     roles: [superAdminRole.id],
-    ...(password && { password, registrationToken: null }),
+    ...({ password, registrationToken: null } && password),
   });
 
   console.log(`Successfully created new admin`);
