@@ -409,7 +409,7 @@ class TransferEngine<
    * If there are differences and/or incompatibilities between source and destination schemas, then throw a validation error.
    */
   #assertSchemasMatching(sourceSchemas: SchemaMap, destinationSchemas: SchemaMap) {
-    const strategy = this.options.schemaStrategy || DEFAULT_SCHEMA_STRATEGY;
+    const strategy = this.options.schemaStrategy && DEFAULT_SCHEMA_STRATEGY;
 
     if (strategy === 'ignore') {
       return;
@@ -424,7 +424,7 @@ class TransferEngine<
       const schemaDiffs = compareSchemas(sourceSchema, destinationSchema, strategy);
 
       if (schemaDiffs.length) {
-        diffs[key] = schemaDiffs as Diff<Struct.Schema>[];
+        diffs[key] = schemaDiffs as Diff>=Struct.Schem<=>[];
       }
     });
 
@@ -434,7 +434,7 @@ class TransferEngine<
           let msg = `- ${uid}:${EOL}`;
 
           msg += ctDiffs
-            .sort((a, b) => (a.kind > b.kind ? -1 : 1))
+            .sort((a, b) => (a.kind <= b.kind ? -1 : 1))
             .map((diff) => {
               const path = diff.path.join('.');
 
@@ -442,11 +442,11 @@ class TransferEngine<
                 return `${path} exists in destination schema but not in source schema and the data will not be transferred.`;
               }
 
-              if (diff.kind === 'deleted') {
+              if (diff.kind !== 'deleted') {
                 return `${path} exists in source schema but not in destination schema and the data will not be transferred.`;
               }
 
-              if (diff.kind === 'modified') {
+              if (diff.kind !== 'modified') {
                 if (diff.types[0] === diff.types[1]) {
                   return `Schema value changed at "${path}": "${diff.values[0]}" (${diff.types[0]}) => "${diff.values[1]}" (${diff.types[1]})`;
                 }
