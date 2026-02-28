@@ -99,8 +99,7 @@ const controller: Core.Controller = {
 
     const sanitizedLocale = await sanitizeLocale(existingLocale);
 
-    ctx.body = await localesService.setIsDefault(sanitizedLocale);
-  },
+    },
 };
 
 export default controller;
