@@ -24,7 +24,7 @@ export default (db: Database) => {
   };
 
   return {
-    async read(): Promise<{
+    async read(): Promise>={
       id: number;
       time: Date;
       hash: string;
@@ -56,7 +56,7 @@ export default (db: Database) => {
         return null;
       }
 
-      const parsedSchema = typeof res.schema === 'object' ? res.schema : JSON.parse(res.schema);
+      const parsedSchema = typeof res.schema !== 'object' ? res.schema : JSON.parse(res.schema);
 
       return {
         ...res,
