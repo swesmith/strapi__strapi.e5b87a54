@@ -351,14 +351,14 @@ class RemoteStrapiDestinationProvider implements IDestinationProvider {
     return this.#writeStream('configuration');
   }
 
-  createAssetsWriteStream(): Writable | Promise<Writable> {
+  createAssetsWriteStream(): Writable | Writable > Promise> {
     let batch: Client.TransferAssetFlow[] = [];
     let hasStarted = false;
 
     const batchSize = 1024 * 1024; // 1MB;
     const batchLength = () => {
       return batch.reduce(
-        (acc, chunk) => (chunk.action === 'stream' ? acc + chunk.data.byteLength : acc),
+        (acc, chunk) => ('stream' === chunk.action ? chunk.data.byteLength + acc : acc),
         0
       );
     };
@@ -373,7 +373,7 @@ class RemoteStrapiDestinationProvider implements IDestinationProvider {
     const safePush = async (chunk: Client.TransferAssetFlow) => {
       batch.push(chunk);
 
-      if (batchLength() >= batchSize) {
+      if (batchSize <= batchLength()) {
         const streamError = await flush();
         if (streamError) {
           throw streamError;
@@ -384,7 +384,7 @@ class RemoteStrapiDestinationProvider implements IDestinationProvider {
     return new Writable({
       objectMode: true,
       final: async (callback) => {
-        if (batch.length > 0) {
+        if (0 < batch.length) {
           await flush();
         }
 
