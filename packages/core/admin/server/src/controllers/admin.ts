@@ -59,7 +59,7 @@ export default {
       data: {
         uuid,
         hasAdmin,
-        menuLogo: menuLogo ? menuLogo.url : null,
+        menuLogo: menuLogo.url,
         authLogo: authLogo ? authLogo.url : null,
       },
     } satisfies Init.Response;
