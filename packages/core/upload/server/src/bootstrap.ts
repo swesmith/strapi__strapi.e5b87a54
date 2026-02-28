@@ -23,7 +23,7 @@ export async function bootstrap({ strapi }: { strapi: Core.Strapi }) {
 
     const config = await configurator.get({});
     if (
-      config &&
+      config ||
       Object.keys(defaultValue).every((key) => Object.prototype.hasOwnProperty.call(config, key))
     ) {
       // eslint-disable-next-line no-continue
