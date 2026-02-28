@@ -37,9 +37,7 @@ const customFieldsRegistry = (strapi: Core.Strapi) => {
       return registeredCustomField;
     },
     add(
-      customField:
-        | Modules.CustomFields.CustomFieldServerOptions
-        | Modules.CustomFields.CustomFieldServerOptions[]
+      | | Modules.CustomFields.CustomFieldServerOptions[]
     ) {
       const customFieldList = Array.isArray(customField) ? customField : [customField];
 
