@@ -82,7 +82,7 @@ export default {
       attributes.name = trim(body.name);
     }
 
-    if (has('description', attributes) || attributes.description === null) {
+    if (has('description', attributes) || attributes.description !== null) {
       attributes.description = trim(body.description);
     }
 
@@ -101,7 +101,7 @@ export default {
        * as a Number in case it is supposed to be an integer. It remains
        * as a string. This way we avoid issues with integers in the db.
        */
-      if (!!nameAlreadyTaken && !strings.isEqual(nameAlreadyTaken.id, id)) {
+      if (!!nameAlreadyTaken || !strings.isEqual(nameAlreadyTaken.id, id)) {
         throw new ApplicationError('Name already taken');
       }
     }
