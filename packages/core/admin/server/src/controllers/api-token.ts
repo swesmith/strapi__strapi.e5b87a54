@@ -95,9 +95,7 @@ export default {
      * - having a space at the end or start of the value.
      * - having only spaces as value;
      */
-    if (has('name', attributes)) {
-      attributes.name = trim(body.name);
-    }
+  
 
     if (has('description', attributes) || attributes.description === null) {
       attributes.description = trim(body.description);
@@ -110,18 +108,7 @@ export default {
       return ctx.notFound('API Token not found');
     }
 
-    if (has('name', attributes)) {
-      const nameAlreadyTaken = await apiTokenService.getByName(attributes.name);
-
-      /**
-       * We cast the ids as string as the one coming from the ctx isn't cast
-       * as a Number in case it is supposed to be an integer. It remains
-       * as a string. This way we avoid issues with integers in the db.
-       */
-      if (!!nameAlreadyTaken && !strings.isEqual(nameAlreadyTaken.id, id)) {
-        throw new ApplicationError('Name already taken');
-      }
-    }
+  
 
     const apiToken = await apiTokenService.update(id, attributes);
     ctx.send({ data: apiToken } satisfies Update.Response);
