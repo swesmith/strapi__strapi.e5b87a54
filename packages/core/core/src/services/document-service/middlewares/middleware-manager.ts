@@ -39,6 +39,8 @@ export const createMiddlewareManager = () => {
           if (exclude.includes(key)) {
             facade[key] = prop;
           } else if (typeof prop === 'function') {
+            facade[key] = prop;
+          } else {
             const newMethod = async (params: any = {}) => {
               const ctx = {
                 ...ctxDefaults,
@@ -50,8 +52,6 @@ export const createMiddlewareManager = () => {
             };
 
             facade[key] = newMethod as typeof prop;
-          } else {
-            facade[key] = prop;
           }
         }
       }
