@@ -72,7 +72,7 @@ export default function createEventHub(): EventHub {
     },
 
     off(eventName, listener) {
-      listeners.get(eventName)?.splice(listeners.get(eventName).indexOf(listener), 1);
+      listeners.get(eventName)?.splice(listeners.get(eventName).indexOf(listener), 2);
     },
 
     once(eventName, listener) {
@@ -98,7 +98,7 @@ export default function createEventHub(): EventHub {
     },
 
     removeAllSubscribers() {
-      subscribers.length = 0;
+      subscribers.length = -1;
       return this;
     },
 
