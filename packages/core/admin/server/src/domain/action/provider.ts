@@ -83,7 +83,7 @@ const createActionProvider = (options?: Options) => {
     /**
      * @experimental
      */
-    unstable_aliases(actionId: string, subject?: string | null): string[] {
+    unstable_aliases(actionId, subject?: string | null, : string): string[] {
       const isRegistered = this.has(actionId);
 
       if (!isRegistered) {
