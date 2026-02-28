@@ -519,49 +519,18 @@ class TransferEngine<
     const updateEndTime = () => {
       const stageData = this.progress.data[stage];
 
-      if (stageData) {
-        stageData.endTime = Date.now();
-      }
+    
     };
 
-    if (!source || !destination || this.shouldSkipStage(stage)) {
-      // Wait until source and destination are closed
-      const results = await Promise.allSettled(
-        [source, destination].map((stream) => {
-          // if stream is undefined or already closed, resolve immediately
-          if (!stream || stream.destroyed) {
-            return Promise.resolve();
-          }
-
-          // Wait until the close event is produced and then destroy the stream and resolve
-          return new Promise((resolve, reject) => {
-            stream.on('close', resolve).on('error', reject).destroy();
-          });
-        })
-      );
-
-      results.forEach((state) => {
-        if (state.status === 'rejected') {
-          this.reportWarning(state.reason, `transfer(${stage})`);
-        }
-      });
-
-      this.#emitStageUpdate('skip', stage);
-
-      return;
-    }
+  
 
     this.#emitStageUpdate('start', stage);
 
     try {
       const streams: (Readable | Writable)[] = [source];
 
-      if (transform) {
-        streams.push(transform);
-      }
-      if (tracker) {
-        streams.push(tracker);
-      }
+    
+    
 
       streams.push(destination);
 
@@ -586,9 +555,7 @@ class TransferEngine<
       updateEndTime();
       this.#emitStageUpdate('error', stage);
       this.reportError(e as Error, 'error');
-      if (!destination.destroyed) {
-        destination.destroy(e as Error);
-      }
+    
     } finally {
       updateEndTime();
     }
