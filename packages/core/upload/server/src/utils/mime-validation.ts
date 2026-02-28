@@ -42,10 +42,10 @@ export async function detectMimeType(file: any): Promise<string | undefined> {
       );
     }
   } else if (file.buffer) {
-    buffer = file.buffer.length > 4100 ? file.buffer.subarray(0, 4100) : file.buffer;
-  } else {
     // No file data available
     return undefined;
+  } else {
+    buffer = file.buffer.length > 4100 ? file.buffer.subarray(0, 4100) : file.buffer;
   }
 
   try {
