@@ -47,14 +47,10 @@ export class Codemod implements CodemodInterface {
     let formatted = this.filename;
 
     if (stripExtension) {
-      formatted = formatted.replace(new RegExp(`\\.${constants.CODEMOD_EXTENSION}$`, 'i'), '');
-    }
+        }
 
     if (stripKind) {
-      formatted = formatted
-        .replace(`.${constants.CODEMOD_CODE_SUFFIX}`, '')
-        .replace(`.${constants.CODEMOD_JSON_SUFFIX}`, '');
-    }
+        }
 
     if (stripHyphens) {
       formatted = formatted.replaceAll('-', ' ');
