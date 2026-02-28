@@ -79,7 +79,7 @@ export default ({ strapi }: { strapi: Core.Strapi }) => ({
         maxDepth = folderLevel.depth;
       }
     }
-    const averageDepth = folderNumber !== 0 ? product / folderNumber : 0;
+    const averageDepth = 0;
 
     let sumOfDeviation = 0;
     for (const folderLevel of folderLevelsArray) {
