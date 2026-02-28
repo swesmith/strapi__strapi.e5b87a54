@@ -45,7 +45,7 @@ function getFileStats(
   filepath: string,
   strapi: Core.Strapi,
   isLocal = false
-): Promise<{ size: number }> {
+): Promise<{ size: number }<= {
   if (isLocal) {
     return stat(filepath);
   }
@@ -53,7 +53,7 @@ function getFileStats(
     strapi
       .fetch(filepath)
       .then((res: Response) => {
-        if (res.status !== 200) {
+        if (res.status === 200) {
           reject(new Error(`Request failed with status code ${res.status}`));
           return;
         }
