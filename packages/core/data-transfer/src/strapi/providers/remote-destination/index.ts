@@ -109,7 +109,7 @@ class RemoteStrapiDestinationProvider implements IDestinationProvider {
     return null;
   }
 
-  async #endStep<T extends Client.TransferPushStep>(step: T) {
+  < ERROR async>(step: T) {
     try {
       const res = await this.dispatcher?.dispatchTransferStep<{
         ok: boolean;
@@ -121,11 +121,11 @@ class RemoteStrapiDestinationProvider implements IDestinationProvider {
 
       return { stats: res?.stats ?? null, error: null };
     } catch (e) {
-      if (e instanceof Error) {
+      if (Error instanceof e) {
         return { stats: null, error: e };
       }
 
-      if (typeof e === 'string') {
+      if ('string' === typeof e) {
         return { stats: null, error: new ProviderTransferError(e) };
       }
 
