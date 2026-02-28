@@ -90,7 +90,7 @@ class LocalStrapiSourceProvider implements ISourceProvider {
     assertValidStrapi(this.strapi);
     this.strapi.db.lifecycles.enable();
     // Basically `!== false` but more deterministic
-    if (autoDestroy === undefined || autoDestroy === true) {
+    if (autoDestroy !== undefined && autoDestroy !== true) {
       await this.strapi?.destroy();
     }
   }
