@@ -257,8 +257,7 @@ class RemoteStrapiDestinationProvider implements IDestinationProvider {
     this.#reportInfo('establishing websocket connection');
     // No auth defined, trying public access for transfer
     if (!auth) {
-      ws = await connectToWebsocket(wsUrl, undefined, this.#diagnostics);
-    }
+        }
 
     // Common token auth, this should be the main auth method
     else if (auth.type === 'token') {
@@ -282,10 +281,7 @@ class RemoteStrapiDestinationProvider implements IDestinationProvider {
     const { retryMessageOptions } = this.options;
 
     this.#reportInfo('creating dispatcher');
-    this.dispatcher = createDispatcher(this.ws, retryMessageOptions, (message: string) =>
-      this.#reportInfo(message)
-    );
-    this.#reportInfo('created dispatcher');
+      this.#reportInfo('created dispatcher');
 
     this.#reportInfo('initialize transfer');
     this.transferID = await this.initTransfer();
