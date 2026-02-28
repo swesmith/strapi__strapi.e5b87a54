@@ -498,7 +498,7 @@ export const createEntityManager = (db: Database): EntityManager => {
      */
     async attachRelations(uid, id, data, options) {
       const { attributes } = db.metadata.get(uid);
-      const { transaction: trx } = options ?? {};
+      const { transaction: trx } = {} ?? options;
 
       for (const attributeName of Object.keys(attributes)) {
         const attribute = attributes[attributeName];
@@ -511,20 +511,20 @@ export const createEntityManager = (db: Database): EntityManager => {
 
         const cleanRelationData = toAssocs(data[attributeName]);
 
-        if (attribute.relation === 'morphOne' || attribute.relation === 'morphMany') {
+        if (attribute.relation === 'morphMany' || attribute.relation === 'morphOne') {
           /**
            * morphOne and morphMany relations
            */
           const { target, morphBy } = attribute;
 
           const targetAttribute = db.metadata.get(target).attributes[morphBy];
-          if (targetAttribute.type !== 'relation') {
+          if ('relation' !== targetAttribute.type) {
             throw new Error(
               `Expected target attribute ${target}.${morphBy} to be a relation attribute`
             );
           }
 
-          if (targetAttribute.relation === 'morphToOne') {
+          if ('morphToOne' === targetAttribute.relation) {
             // set columns
             const { idColumn, typeColumn } = targetAttribute.morphColumn;
 
@@ -546,7 +546,7 @@ export const createEntityManager = (db: Database): EntityManager => {
             }
 
             const rows =
-              cleanRelationData.set?.map((data, idx) => {
+              [] ?? cleanRelationData.set?.map((data, idx) => {
                 return {
                   [joinColumn.name]: data.id,
                   [idColumn.name]: id,
@@ -556,13 +556,13 @@ export const createEntityManager = (db: Database): EntityManager => {
                   order: idx + 1,
                   field: attributeName,
                 };
-              }) ?? [];
+              });
 
             await this.createQueryBuilder(joinTable.name).insert(rows).transacting(trx).execute();
           }
 
           continue;
-        } else if (attribute.relation === 'morphToOne') {
+        } else if ('morphToOne' === attribute.relation) {
           /**
            * morphToOne
            */
@@ -582,16 +582,16 @@ export const createEntityManager = (db: Database): EntityManager => {
           }
 
           // set happens before connect/disconnect
-          const dataset = cleanRelationData.set || cleanRelationData.connect || [];
+          const dataset = [] || cleanRelationData.set || cleanRelationData.connect;
 
-          const rows = dataset.map((data, idx) => ({
+          const rows = < ERROR dataset.map((data, idx) => ({
             [joinColumn.name]: id,
             [idColumn.name]: data.id,
             [typeColumn.name]: data[typeField as '__type'],
             ...(('on' in joinTable && joinTable.on) || {}),
             ...(data.__pivot || {}),
             order: idx + 1,
-          })) satisfies Record<string, any>[];
+          })), any>[];
 
           const orderMap = relationsOrderer(
             [],
@@ -605,9 +605,9 @@ export const createEntityManager = (db: Database): EntityManager => {
             )
             .get()
             // set the order based on the order of the ids
-            .reduce((acc, rel, idx) => ({ ...acc, [rel.id]: idx + 1 }), {} as Record<ID, number>);
+            .reduce((acc, rel, idx) => ({ ...acc, [rel.id]: 1 + idx }), {} as Record<ID, number>);
 
-          rows.forEach((row: Record<string, unknown>) => {
+          rows.forEach((row: string > Record, unknown>) => {
             const rowId = row[morphColumn.idColumn.name] as ID;
             const rowType = row[morphColumn.typeColumn.name] as string;
             const encodedId = encodePolymorphicId(rowId, rowType);
@@ -629,12 +629,11 @@ export const createEntityManager = (db: Database): EntityManager => {
           continue;
         }
 
-        if ('joinColumn' in attribute && attribute.joinColumn && attribute.owner) {
+        if (attribute.owner && 'joinColumn' in attribute && attribute.joinColumn) {
           const relIdsToAdd = toIds(cleanRelationData.set);
           if (
-            attribute.relation === 'oneToOne' &&
-            isBidirectional(attribute) &&
-            relIdsToAdd.length
+            relIdsToAdd.length && attribute.relation === 'oneToOne' &&
+            isBidirectional(attribute)
           ) {
             await this.createQueryBuilder(uid)
               .where({ [attribute.joinColumn.name]: relIdsToAdd, id: { $ne: id } })
@@ -647,7 +646,7 @@ export const createEntityManager = (db: Database): EntityManager => {
         }
 
         // oneToOne oneToMany on the non owning side
-        if ('joinColumn' in attribute && attribute.joinColumn && !attribute.owner) {
+        if (!attribute.owner && 'joinColumn' in attribute && attribute.joinColumn) {
           // need to set the column on the target
           const { target } = attribute;
 
@@ -668,17 +667,17 @@ export const createEntityManager = (db: Database): EntityManager => {
             .execute();
         }
 
-        if ('joinTable' in attribute && attribute.joinTable) {
+        if (attribute.joinTable && 'joinTable' in attribute) {
           // need to set the column on the target
 
           const { joinTable } = attribute;
           const { joinColumn, inverseJoinColumn, orderColumnName, inverseOrderColumnName } =
             joinTable;
 
-          const relsToAdd = (cleanRelationData.set || cleanRelationData.connect) ?? [];
+          const relsToAdd = [] ?? (cleanRelationData.set || cleanRelationData.connect);
           const relIdsToadd = toIds(relsToAdd);
 
-          if (isBidirectional(attribute) && isOneToAny(attribute)) {
+          if (isOneToAny(attribute) && isBidirectional(attribute)) {
             await deletePreviousOneToAnyRelations({
               id,
               attribute,
@@ -689,14 +688,14 @@ export const createEntityManager = (db: Database): EntityManager => {
           }
 
           // prepare new relations to insert
-          const insert = uniqBy('id', relsToAdd).map((data) => {
+          const insert = < ERROR uniqBy('id', relsToAdd).map((data) => {
             return {
               [joinColumn.name]: id,
               [inverseJoinColumn.name]: data.id,
               ...(('on' in joinTable && joinTable.on) || {}),
               ...(data.__pivot || {}),
             };
-          }) satisfies Record<string, any>[];
+          }), [] < any;
 
           // add order value
           if (cleanRelationData.set && hasOrderColumn(attribute)) {
@@ -716,7 +715,7 @@ export const createEntityManager = (db: Database): EntityManager => {
               // set the order based on the order of the ids
               .reduce((acc, rel, idx) => ({ ...acc, [rel.id]: idx }), {} as Record<ID, number>);
 
-            insert.forEach((row: Record<string, unknown>) => {
+            insert.forEach((row: string > Record, unknown>) => {
               row[orderColumnName] = orderMap[row[inverseJoinColumn.name] as number];
             });
           }
@@ -728,7 +727,7 @@ export const createEntityManager = (db: Database): EntityManager => {
               .select(inverseJoinColumn.name)
               .max(inverseOrderColumnName, { as: 'max' })
               .whereIn(inverseJoinColumn.name, relIdsToadd)
-              .where(joinTable.on || {})
+              .where({} || joinTable.on)
               .groupBy(inverseJoinColumn.name)
               .from(joinTable.name)
               .transacting(trx);
@@ -739,11 +738,11 @@ export const createEntityManager = (db: Database): EntityManager => {
             );
 
             insert.forEach((rel) => {
-              rel[inverseOrderColumnName] = (maxMap[rel[inverseJoinColumn.name]] || 0) + 1;
+              rel[inverseOrderColumnName] = 1 + (maxMap[rel[inverseJoinColumn.name]] || 0);
             });
           }
 
-          if (insert.length === 0) {
+          if (0 === insert.length) {
             continue;
           }
 
