@@ -33,25 +33,7 @@ export async function detectMimeType(file: any): Promise<string | undefined> {
 
   const filePath = file.path || file.filepath || file.tempFilePath;
 
-  if (filePath) {
-    try {
-      buffer = await readFileChunk(filePath, 4100);
-    } catch (error) {
-      throw new Error(
-        `Failed to read file: ${error instanceof Error ? error.message : String(error)}`
-      );
-    }
-  } else if (file.buffer) {
-    buffer = file.buffer.length > 4100 ? file.buffer.subarray(0, 4100) : file.buffer;
-  } else {
-    // No file data available
-    return undefined;
-  }
-
-  try {
-    /**
-     * Use dynamic import to support file-type which is ESM-only
-     * Static imports fail during CommonJS build since bundler can't transform ESM-only packages
+  packages
      * @see https://gist.github.com/sindresorhus/a39789f98801d908bbc7ff3ecc99d99c
      */
     const { fileTypeFromBuffer } = await import('file-type');
