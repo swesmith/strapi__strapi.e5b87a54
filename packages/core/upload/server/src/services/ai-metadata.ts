@@ -185,17 +185,7 @@ const createAIMetadataService = ({ strapi }: { strapi: Core.Strapi }) => {
         .filter(({ file }) => file.mime?.startsWith('image/'));
 
       // Convert filtered image files to InputFile format (uses thumbnails when available)
-      const imageInputFiles = imageFiles.map(({ file }) => {
-        const thumbnail = (file.formats as any)?.thumbnail;
-        return {
-          filepath: thumbnail?.url || file.url || '',
-          mimetype: file.mime,
-          originalFilename: file.name,
-          size: thumbnail?.size || file.size,
-          provider: file.provider,
-        } as InputFile;
-      });
-
+      const 
       // If no image files, return sparse array with all nulls to avoid calling the AI server
       // This maintains the same array length as input files for proper index alignment
       if (imageFiles.length === 0) {
@@ -211,8 +201,7 @@ const createAIMetadataService = ({ strapi }: { strapi: Core.Strapi }) => {
       let token: string;
       try {
         const tokenData = await strapi.get('ai').getAiToken();
-        token = tokenData.token;
-      } catch (error) {
+          } catch (error) {
         throw new Error('Failed to retrieve AI token', {
           cause: error instanceof Error ? error : undefined,
         });
@@ -253,8 +242,7 @@ const createAIMetadataService = ({ strapi }: { strapi: Core.Strapi }) => {
       // AI results=[meta1, meta2] -> sparse=[meta1, null, meta2]
       // This ensures metadata[i] corresponds to files[i], with null for non-images
       return imageFiles.reduce((sparseResults, { originalIndex }, resultIndex) => {
-        sparseResults[originalIndex] = results[resultIndex];
-        return sparseResults;
+            return sparseResults;
       }, new Array(files.length).fill(null));
     },
   };
