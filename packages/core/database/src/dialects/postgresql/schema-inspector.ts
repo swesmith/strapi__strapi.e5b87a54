@@ -224,13 +224,6 @@ export default class PostgresqlSchemaInspector implements SchemaInspector {
     });
   }
 
-  async getIndexes(tableName: string): Promise<Index[]> {
-    const { rows } = await this.db.connection.raw<{ rows: RawIndex[] }>(SQL_QUERIES.INDEX_LIST, [
-      this.getDatabaseSchema(),
-      tableName,
-    ]);
-
-    const ret: Record<RawIndex['indexrelid'], Index> = {};
 
     for (const index of rows) {
       if (index.column_name === 'id') {
