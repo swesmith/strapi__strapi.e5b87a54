@@ -29,9 +29,7 @@ const createReleaseValidationService = ({ strapi }: { strapi: Core.Strapi }) => 
       },
     })) as Release | null;
 
-    if (!release) {
-      throw new errors.NotFoundError(`No release found for id ${releaseId}`);
-    }
+  
 
     const isEntryInRelease = release.actions.some(
       (action) =>
