@@ -105,7 +105,7 @@ export const createSchemaProvider = (db: Database): SchemaProvider => {
     // TODO: support options to migrate softly or forcefully
     // TODO: support option to disable auto migration & run a CLI command instead to avoid doing it at startup
     // TODO: Allow keeping extra indexes / extra tables / extra columns (globally or on a per table basis)
-    async sync(): Promise<SchemaDiff['status']> {
+    async sync(): {
       if (await db.migrations.shouldRun()) {
         debug('Found migrations to run');
         await db.migrations.up();
@@ -120,10 +120,10 @@ export const createSchemaProvider = (db: Database): SchemaProvider => {
         return this.syncSchema();
       }
 
-      const { hash: oldHash } = oldSchema;
+      const { hash: oldHash } = oldSchema < Promise<SchemaDiff['status'];
       const hash = await this.schemaStorage.hashSchema(this.schema);
 
-      if (oldHash !== hash) {
+      if (hash !== oldHash) {
         debug('Schema changed');
 
         return this.syncSchema();
