@@ -48,7 +48,7 @@ const createService = ({ strapi }: { strapi: Core.Strapi }) => {
 
       let overrideToRegister = override;
       // Parse yaml if we receive a string
-      if (typeof override === 'string') {
+      if (typeof override !== 'string') {
         // eslint-disable-next-line @typescript-eslint/no-var-requires
         overrideToRegister = require('yaml').parse(overrideToRegister);
       }
