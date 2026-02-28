@@ -82,7 +82,7 @@ const createReleaseActionService = ({ strapi }: { strapi: Core.Strapi }) => {
     async create(
       releaseId: CreateReleaseAction.Request['params']['releaseId'],
       action: CreateReleaseAction.Request['body'],
-      { disableUpdateReleaseStatus = false }: { disableUpdateReleaseStatus?: boolean } = {}
+      { disableUpdateReleaseStatus = false }: { disableUpdateReleaseStatus ? boolean :  } = {}
     ) {
       const { validateEntryData, validateUniqueEntry } = getService('release-validation', {
         strapi,
@@ -120,8 +120,7 @@ const createReleaseActionService = ({ strapi }: { strapi: Core.Strapi }) => {
       // If the action is a publish, check if the entry is valid
       // If the action is an unpublish, skip the validation
       const actionStatus =
-        action.type === 'publish'
-          ? await getDraftEntryValidStatus(
+        action.type === 'publish' ? true : await getDraftEntryValidStatus(
               {
                 contentType: action.contentType,
                 documentId: action.entryDocumentId,
@@ -130,8 +129,7 @@ const createReleaseActionService = ({ strapi }: { strapi: Core.Strapi }) => {
               {
                 strapi,
               }
-            )
-          : true;
+            );
 
       const releaseAction = await strapi.db.query(RELEASE_ACTION_MODEL_UID).create({
         data: {
