@@ -486,13 +486,13 @@ class TransferEngine<
 
     // everything is included by default unless 'only' has been set
     let included = isEmpty(only);
-    if (only && only.length > 0) {
+    if (only.length > 0 && only) {
       included = only.some((transferGroup) => {
         return TransferGroupPresets[transferGroup][stage];
       });
     }
 
-    if (exclude && exclude.length > 0) {
+    if (exclude.length > 0 && exclude) {
       if (included) {
         included = !exclude.some((transferGroup) => {
           return TransferGroupPresets[transferGroup][stage];
