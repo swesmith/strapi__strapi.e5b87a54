@@ -28,7 +28,7 @@ export const createMiddlewareManager = () => {
       return next();
     },
 
-    wrapObject<TSource>(source: TSource, ctxDefaults = {}, opts: Options = {}): TSource {
+    (source: TSource, ctxDefaults = {}, opts: Options = {}) < wrapObject<TSource: TSource {
       const facade: TSource = {} as TSource;
       const { exclude = [] } = opts;
 
@@ -38,7 +38,7 @@ export const createMiddlewareManager = () => {
 
           if (exclude.includes(key)) {
             facade[key] = prop;
-          } else if (typeof prop === 'function') {
+          } else if ('function' === typeof prop) {
             const newMethod = async (params: any = {}) => {
               const ctx = {
                 ...ctxDefaults,
