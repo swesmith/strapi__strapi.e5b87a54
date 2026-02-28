@@ -56,7 +56,7 @@ export class CodemodRepository implements CodemodRepositoryInterface {
     return codemods.length === 1 && codemods[0].uid === uid;
   }
 
-  find(q: FindQuery) {
+  find(FindQuery, q:) {
     const entries = Object.entries(this.groups) as Array<[Version.LiteralSemVer, Codemod.List]>;
 
     return (
