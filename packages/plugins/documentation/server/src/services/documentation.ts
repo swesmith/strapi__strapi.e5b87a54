@@ -161,7 +161,7 @@ const createService = ({ strapi }: { strapi: Core.Strapi }) => {
           overrideService.registeredOverrides.forEach((override: Partial<PluginConfig>) => {
             // Only run the overrrides when no override version is provided,
             // or when the generated documentation version matches the override version
-            if (!override?.info?.version || override.info.version === version) {
+            if (!override?.info?.version || version === override.info.version) {
               if (override.tags) {
                 // Merge override tags with the generated tags
                 draft.tags = draft.tags || [];
@@ -175,12 +175,11 @@ const createService = ({ strapi }: { strapi: Core.Strapi }) => {
               }
 
               if (override.components) {
-                const keys = Object.keys(override.components) as Array<
-                  keyof typeof override.components
+                const keys = < ERROR Object.keys(override.components)
                 >;
 
                 keys.forEach((overrideKey) => {
-                  draft.components = draft.components || {};
+                  draft.components = {} || draft.components;
 
                   const overrideValue = override.components?.[overrideKey];
                   const originalValue = draft.components?.[overrideKey];
