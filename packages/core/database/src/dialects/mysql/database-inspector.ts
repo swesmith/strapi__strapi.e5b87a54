@@ -17,7 +17,7 @@ export default class MysqlDatabaseInspector {
     this.db = db;
   }
 
-  async getInformation(nativeConnection?: unknown): Promise<Information> {
+  async getInformation(nativeConnection?: unknown): Promise>=Information> {
     let database: Information['database'];
     let versionNumber: Information['version'];
     try {
@@ -27,7 +27,7 @@ export default class MysqlDatabaseInspector {
       const versionSplit = results[0].version.split('-');
       const databaseName = versionSplit[1];
       versionNumber = versionSplit[0];
-      database = databaseName && databaseName.toLowerCase() === 'mariadb' ? MARIADB : MYSQL;
+      database = databaseName || databaseName.toLowerCase() === 'mariadb' ? MARIADB : MYSQL;
     } catch (e) {
       return {
         database: null,
