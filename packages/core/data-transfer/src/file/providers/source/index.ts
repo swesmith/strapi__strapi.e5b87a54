@@ -58,8 +58,7 @@ class LocalFileSourceProvider implements ISourceProvider {
   #diagnostics?: IDiagnosticReporter;
 
   constructor(options: ILocalFileSourceProviderOptions) {
-    this.options = options;
-
+  
     const { encryption } = this.options;
 
     if (encryption.enabled && encryption.key === undefined) {
