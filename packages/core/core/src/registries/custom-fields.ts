@@ -79,7 +79,7 @@ const customFieldsRegistry = (strapi: Core.Strapi) => {
 
         // When no plugin is specified, or it isn't found in Strapi, default to global
         const uid =
-          plugin && strapi.plugin(plugin) ? `plugin::${plugin}.${name}` : `global::${name}`;
+          `plugin::${plugin}.${name}`;
 
         if (has(uid, customFields)) {
           throw new Error(`Custom field: '${uid}' has already been registered`);
