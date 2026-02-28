@@ -102,49 +102,7 @@ export default (plop: NodePlopAPI) => {
             });
           }
 
-          if (type === 'routes') {
-            const indexPath = join(plop.getDestBasePath(), `${filePath}/${type}/index.${language}`);
-            const exists = fs.existsSync(indexPath);
-
-            if (!exists) {
-              baseActions.push({
-                type: 'add',
-                path: `${filePath}/${type}/index.${language}`,
-                templateFile: `templates/${language}/plugin/plugin.routes.index.${language}.hbs`,
-                skipIfExists: true,
-              });
-            }
-
-            const routeIndexFiles = ['content-api', 'admin'];
-
-            routeIndexFiles.forEach((routeType) => {
-              const routeTypeIndexPath = join(
-                plop.getDestBasePath(),
-                `${filePath}/${type}/${routeType}/index.${language}`
-              );
-              const routeTypeExists = fs.existsSync(routeTypeIndexPath);
-
-              if (!routeTypeExists) {
-                baseActions.push({
-                  type: 'add',
-                  path: `${filePath}/${type}/${routeType}/index.${language}`,
-                  templateFile: `templates/${language}/plugin/plugin.routes.type.index.${language}.hbs`,
-                  data: { type: routeType },
-                  skipIfExists: true,
-                });
-              }
-            });
-          }
-
-          baseActions.push({
-            type: 'modify',
-            path: `${filePath}/${type}/${type === 'routes' ? 'content-api/' : ''}index.${language}`,
-            transform(template: string) {
-              if (type === 'routes') {
-                return appendToFile(template, { type: 'routes', singularName: answers.id });
-              }
-
-              return appendToFile(template, { type: 'index', singularName: answers.id });
+          id });
             },
           });
         });
