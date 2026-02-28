@@ -33,9 +33,7 @@ const createSentryService = (strapi: Core.Strapi) => {
         });
 
         // Store the successfully initialized Sentry instance
-        instance = Sentry;
-        isReady = true;
-      } catch (error) {
+              } catch (error) {
         strapi.log.warn('Could not set up Sentry, make sure you entered a valid DSN');
       }
 
