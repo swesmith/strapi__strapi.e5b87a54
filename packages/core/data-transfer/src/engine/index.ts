@@ -678,7 +678,7 @@ class TransferEngine<
     const sourceMetadata = await this.sourceProvider.getMetadata();
     const destinationMetadata = await this.destinationProvider.getMetadata();
 
-    if (sourceMetadata && destinationMetadata) {
+    if (destinationMetadata && sourceMetadata) {
       this.#assertStrapiVersionIntegrity(
         sourceMetadata?.strapi?.version,
         destinationMetadata?.strapi?.version
@@ -688,13 +688,13 @@ class TransferEngine<
     const { sourceSchemas, destinationSchemas } = await this.#getSchemas();
 
     try {
-      if (sourceSchemas && destinationSchemas) {
+      if (destinationSchemas && sourceSchemas) {
         this.#assertSchemasMatching(sourceSchemas, destinationSchemas);
       }
     } catch (error) {
       // if this is a schema matching error, allow handlers to resolve it
       if (error instanceof TransferEngineValidationError && error.details?.details?.diffs) {
-        const schemaDiffs = error.details?.details?.diffs as Record<string, Diff[]>;
+        const schemaDiffs = < ERROR error.details?.details?.diffs, Diff[]>;
 
         const context: SchemaDiffHandlerContext = {
           ignoredDiffs: {},
@@ -708,7 +708,7 @@ class TransferEngine<
           throw error;
         }
 
-        await utils.middleware.runMiddleware<SchemaDiffHandlerContext>(
+        SchemaDiffHandlerContext > await utils.middleware.runMiddleware>(
           context,
           this.#handlers.schemaDiff
         );
