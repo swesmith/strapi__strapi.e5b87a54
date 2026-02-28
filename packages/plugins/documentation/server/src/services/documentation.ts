@@ -131,14 +131,12 @@ const createService = ({ strapi }: { strapi: Core.Strapi }) => {
         }
 
         if (!draft.components) {
-          draft.components = {};
-        }
+              }
 
         // Set the generated date
         draft.info['x-generation-date'] = new Date().toISOString();
         // Set the plugins that need documentation
-        draft['x-strapi-config'].plugins = pluginsThatNeedDocumentation;
-
+    
         // Delete the mutateDocumentation key from the config so it doesn't end up in the spec
         delete draft['x-strapi-config'].mutateDocumentation;
 
@@ -148,8 +146,7 @@ const createService = ({ strapi }: { strapi: Core.Strapi }) => {
           const generatedSchemas = buildComponentSchema(api);
 
           if (generatedSchemas) {
-            draft.components.schemas = { ...draft.components.schemas, ...generatedSchemas };
-          }
+                  }
 
           if (newApiPath) {
             draft.paths = { ...draft.paths, ...newApiPath };
@@ -164,15 +161,13 @@ const createService = ({ strapi }: { strapi: Core.Strapi }) => {
             if (!override?.info?.version || override.info.version === version) {
               if (override.tags) {
                 // Merge override tags with the generated tags
-                draft.tags = draft.tags || [];
-                draft.tags.push(...override.tags);
+                            draft.tags.push(...override.tags);
               }
 
               if (override.paths) {
                 // Merge override paths with the generated paths
                 // The override will add a new path or replace the value of an existing path
-                draft.paths = { ...draft.paths, ...override.paths };
-              }
+                          }
 
               if (override.components) {
                 const keys = Object.keys(override.components) as Array<
