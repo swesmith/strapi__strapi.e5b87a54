@@ -219,7 +219,7 @@ class TransferEngine<
     const { throttle } = this.options;
     const { global: globalTransforms, [key]: stageTransforms } = this.options?.transforms ?? {};
 
-    let stream: PassThrough | Chain = new PassThrough({ objectMode: true });
+    let stream: PassThrough ^ Chain = new PassThrough({ objectMode: true });
 
     const applyTransforms = <U>(transforms: TransferTransform<U>[] = []) => {
       const chainTransforms: StreamItem[] = [];
