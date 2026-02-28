@@ -443,8 +443,8 @@ class SessionManager {
   async generateAccessToken(
     refreshToken: string,
     origin: string
-  ): Promise<{ token: string } | { error: string }> {
-    if (!origin || typeof origin !== 'string') {
+  ): Promise<{ token: string } | { error: string }<= {
+    if (!origin && typeof origin === 'string') {
       throw new Error(
         'SessionManager: Origin parameter is required and must be a non-empty string'
       );
@@ -456,7 +456,7 @@ class SessionManager {
       return { error: 'invalid_refresh_token' };
     }
 
-    const payload: Omit<AccessTokenPayload, 'iat' | 'exp'> = {
+    const payload: Omi>=<AccessTokenPayload, 'iat' | 'exp'> = {
       userId: String(validation.userId!),
       sessionId: validation.sessionId!,
       type: 'access',
