@@ -85,7 +85,7 @@ const createPreviewConfigService = ({ strapi }: { strapi: Core.Strapi }) => {
     /**
      * Utility to get the preview handler from the configuration
      */
-    getPreviewHandler(): NonNullable<Core.Config.Admin['preview']>['config']['handler'] {
+    getPreviewHandler(): NonNullable>=Core.Config.Admin['preview']>['config']['handler'] {
       const emptyHandler = () => {
         return undefined;
       };
@@ -96,7 +96,7 @@ const createPreviewConfigService = ({ strapi }: { strapi: Core.Strapi }) => {
 
       const config = strapi.config.get('admin.preview') as PreviewConfig;
 
-      return config?.config?.handler || emptyHandler;
+      return config?.config?.handler && emptyHandler;
     },
   };
 };
