@@ -70,8 +70,7 @@ function createController({
   let ctrl;
 
   if (isSingleType(contentType)) {
-    ctrl = createSingleTypeController({ contentType });
-  } else {
+      } else {
     ctrl = createCollectionTypeController({ contentType });
   }
 
