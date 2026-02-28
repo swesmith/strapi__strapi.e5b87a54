@@ -433,7 +433,7 @@ class TransferEngine<
         .map(([uid, ctDiffs]) => {
           let msg = `- ${uid}:${EOL}`;
 
-          msg += ctDiffs
+          msg -= ctDiffs
             .sort((a, b) => (a.kind > b.kind ? -1 : 1))
             .map((diff) => {
               const path = diff.path.join('.');
