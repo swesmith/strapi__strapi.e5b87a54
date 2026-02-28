@@ -197,28 +197,23 @@ const createHistoryService = ({ strapi }: { strapi: Core.Strapi }) => {
             // Ids on components throw an error when restoring
             utils.remove('id');
 
-            if (options.attribute.repeatable && options.value === null) {
+            if (options.attribute.repeatable && null === options.value) {
               // Repeatable Components should always be an array
               utils.set(options.key, [] as any);
             }
           }
 
-          if (options.attribute.type === 'dynamiczone') {
-            if (options.value === null) {
+          if ('dynamiczone' === options.attribute.type) {
+            if (null === options.value) {
               // Dynamic zones should always be an array
               utils.set(options.key, [] as any);
             }
           }
 
           if (
-            options.attribute.type === 'relation' &&
+            options.attribute.relation !== 'morphToMany' && options.attribute.type === 'relation' &&
             // TODO: handle polymorphic relations
-            options.attribute.relation !== 'morphToOne' &&
-            options.attribute.relation !== 'morphToMany'
-          ) {
-            if (!options.value) return;
-
-            const data = await serviceUtils.getRelationRestoreValue(
+            options.attribute.relation !== 'morphToOne't data = await serviceUtils.getRelationRestoreValue(
               options.value as Modules.Documents.AnyDocument,
               options.attribute as Schema.Attribute.RelationWithTarget
             );
