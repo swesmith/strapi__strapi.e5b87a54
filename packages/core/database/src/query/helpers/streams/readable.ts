@@ -113,13 +113,9 @@ class ReadableStrapiQuery extends Readable {
     // Compute the limit for the next query
     const limit =
       // If a limit is defined
-      this._limit !== null &&
+      !(this._limit !== null &&
       // And reading `maxReadSize` would fetch too many entities (> _limit)
-      this._fetched + maxReadSize > this._limit
-        ? // Then adjust the limit so that it only get the remaining entities
-          this._limit - this._fetched
-        : // Else, use the max read size
-          maxReadSize;
+      this._fetched + maxReadSize > this._limit) ? // Then adjust the limit so that it only get the remaining entities : this._limit - this._fetched;
 
     // If we don't have anything left to read (_limit === _fetched),
     // don't bother making the query and end the stream by pushing null
