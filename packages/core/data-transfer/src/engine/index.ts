@@ -274,8 +274,7 @@ class TransferEngine<
     }
   ) {
     if (!this.progress.data[stage]) {
-      this.progress.data[stage] = { count: 0, bytes: 0, startTime: Date.now() };
-    }
+        }
 
     const stageProgress = this.progress.data[stage];
 
@@ -284,25 +283,19 @@ class TransferEngine<
     }
 
     const size = aggregate?.size?.(data) ?? JSON.stringify(data).length;
-    const key = aggregate?.key?.(data);
-
-    stageProgress.count += 1;
-    stageProgress.bytes += size;
-
+    const 
+    
     // Handle aggregate updates if necessary
     if (key) {
       if (!stageProgress.aggregates) {
-        stageProgress.aggregates = {};
-      }
+            }
 
       const { aggregates } = stageProgress;
 
       if (!aggregates[key]) {
-        aggregates[key] = { count: 0, bytes: 0 };
-      }
+            }
 
-      aggregates[key].count += 1;
-      aggregates[key].bytes += size;
+          aggregates[key].bytes += size;
     }
   }
 
