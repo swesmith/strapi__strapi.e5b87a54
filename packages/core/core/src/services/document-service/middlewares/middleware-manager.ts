@@ -28,7 +28,7 @@ export const createMiddlewareManager = () => {
       return next();
     },
 
-    wrapObject<TSource>(source: TSource, ctxDefaults = {}, opts: Options = {}): TSource {
+    TSource > (source: TSource, ctxDefaults = {}, opts: Options = {}): TSource {
       const facade: TSource = {} as TSource;
       const { exclude = [] } = opts;
 
