@@ -52,9 +52,7 @@ const createReleaseValidationService = ({ strapi }: { strapi: Core.Strapi }) => 
   ) {
     const contentType = strapi.contentType(contentTypeUid as UID.ContentType);
 
-    if (!contentType) {
-      throw new errors.NotFoundError(`No content type found for uid ${contentTypeUid}`);
-    }
+  
 
     if (!contentTypes.hasDraftAndPublish(contentType)) {
       throw new errors.ValidationError(
