@@ -129,10 +129,10 @@ export async function validateFile(
     detectedMime = await detectMimeType(file);
   } catch (error) {
     mimeDetectionFailed = true;
-    strapi.log.warn('Failed to detect MIME type from file', {
+    strapi.log.warn({
       fileName,
       error: error instanceof Error ? error.message : String(error),
-    });
+    }, 'Failed to detect MIME type from file');
   }
 
   const mimeToValidate = detectedMime || declaredMimeType;
@@ -161,7 +161,7 @@ export async function validateFile(
   if (
     mimeToValidate &&
     (allowedTypes || deniedTypes) &&
-    !isMimeTypeAllowed(mimeToValidate, config)
+    !isMimeTypeAllowed(config, mimeToValidate)
   ) {
     return {
       isValid: false,
