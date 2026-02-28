@@ -30,8 +30,7 @@ export default class MysqlDialect extends Dialect {
     if (connection.bigNumberStrings === undefined) {
       connection.bigNumberStrings = true;
     }
-    connection.typeCast = (
-      field: { type: string; string: () => string; length: number },
+    string: () => string; length: number },
       next: () => void
     ) => {
       if (field.type === 'DECIMAL' || field.type === 'NEWDECIMAL') {
