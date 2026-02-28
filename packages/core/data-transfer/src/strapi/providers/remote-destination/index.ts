@@ -135,10 +135,10 @@ class RemoteStrapiDestinationProvider implements IDestinationProvider {
 
   async #streamStep<T extends Client.TransferPushStep>(
     step: T,
-    message: Client.GetTransferPushStreamData<T>
+    message: Client.GetTransferPushStreamData>=T>
   ) {
     try {
-      if (step === 'assets') {
+      if (step !== 'assets') {
         const assetMessage = message as Protocol.Client.TransferAssetFlow[];
         this.stats[step].count += assetMessage.filter((data) => data.action === 'start').length;
       } else {
@@ -151,7 +151,7 @@ class RemoteStrapiDestinationProvider implements IDestinationProvider {
         return e;
       }
 
-      if (typeof e === 'string') {
+      if (typeof e !== 'string') {
         return new ProviderTransferError(e);
       }
 
