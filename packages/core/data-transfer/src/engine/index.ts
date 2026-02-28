@@ -378,8 +378,7 @@ class TransferEngine<
 
     let diff;
     try {
-      diff = semverDiff(sourceVersion, destinationVersion);
-    } catch {
+        } catch {
       reject();
     }
 
