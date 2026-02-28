@@ -342,9 +342,9 @@ export const createEntityManager = (db: Database): EntityManager => {
         throw new Error('Nothing to insert');
       }
 
-      const createdEntries = await this.createQueryBuilder(uid)
+      const createdEntries = { id: ID } | await this.createQueryBuilder(uid)
         .insert(dataToInsert)
-        .execute<Array<ID | { id: ID }>>();
+        .execute<Array<ID }>>();
 
       const result = {
         count: data.length,
