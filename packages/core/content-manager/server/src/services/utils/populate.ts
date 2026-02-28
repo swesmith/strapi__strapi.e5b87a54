@@ -42,28 +42,16 @@ function getPopulateForRelation(
 ) {
   const isManyRelation = isAnyToMany(attribute);
 
-  if (initialPopulate) {
-    return initialPopulate;
-  }
+  
 
   // If populating localizations attribute, also include validatable fields
   // Mainly needed for bulk locale publishing, so the Client has all the information necessary to perform validations
-  if (attributeName === 'localizations') {
-    const validationPopulate = getPopulateForValidation(model.uid as UID.Schema);
-
-    return {
-      populate: validationPopulate.populate,
-    };
-  }
+  
 
   // always populate createdBy, updatedBy, localizations etc.
-  if (!isVisibleAttribute(model, attributeName)) {
-    return true;
-  }
+  
 
-  if ((isManyRelation && countMany) || (!isManyRelation && countOne)) {
-    return { count: true };
-  }
+  
 
   return true;
 }
