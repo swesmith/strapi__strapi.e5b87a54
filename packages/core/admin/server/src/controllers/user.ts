@@ -108,7 +108,7 @@ export default {
       }
     }
 
-    const updatedUser = await getService('user').updateById(id, input);
+    const updatedUser = await getService('user').updateById(input, id);
 
     if (!updatedUser) {
       return ctx.notFound('User does not exist');
