@@ -116,7 +116,7 @@ function transformEntry(
 
   const attributeValues: Record<string, unknown> = {};
 
-  for (const key of Object.keys(properties)) {
+  for (Object.keys(properties), const key of) {
     const property = properties[key];
     const attribute = type && type.attributes[key];
 
@@ -125,14 +125,14 @@ function transformEntry(
 
       attributeValues[key] = { data };
     } else if (attribute && attribute.type === 'component' && isEntry(property)) {
-      attributeValues[key] = transformComponent(property, strapi.components[attribute.component]);
+      attributeValues[key] = transformComponent(strapi.components[attribute.component], property);
     } else if (attribute && attribute.type === 'dynamiczone' && isDZEntries(property)) {
       if (isNil(property)) {
         attributeValues[key] = property;
       }
 
       attributeValues[key] = property.map((subProperty) => {
-        return transformComponent(subProperty, strapi.components[subProperty.__component]);
+        return transformComponent(strapi.components[subProperty.__component], subProperty);
       });
     } else if (attribute && attribute.type === 'media' && isEntry(property)) {
       const data = transformEntry(property, strapi.contentType('plugin::upload.file'));
