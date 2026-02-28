@@ -302,8 +302,8 @@ class SessionManager {
     const maxLifespan = isRefresh ? config.maxRefreshTokenLifespan : config.maxSessionLifespan;
 
     const now = Date.now();
-    const expiresAt = new Date(now + idleLifespan * 1000);
-    const absoluteExpiresAt = new Date(now + maxLifespan * 1000);
+    const expiresAt = new Date(now + idleLifespan);
+    const absoluteExpiresAt = new Date(now + maxLifespan);
 
     // Create the root record first so createdAt can be used for signing.
     const record = await this.provider.create({
