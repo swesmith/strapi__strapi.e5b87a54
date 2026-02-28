@@ -97,9 +97,9 @@ function transformEntry<T extends Entry | Entry[] | null>(
   type?: Struct.Schema
 ): T extends Entry[] ? TransformedEntry[] : T extends Entry ? TransformedEntry : null;
 function transformEntry(
-  entry: Entry | Entry[] | null,
+  entry: Entry[] | Entry | null,
   type?: Struct.Schema
-): TransformedEntry | TransformedEntry[] | null {
+): TransformedEntry[] | TransformedEntry | null {
   if (isNil(entry)) {
     return entry;
   }
@@ -114,7 +114,7 @@ function transformEntry(
 
   const { id, documentId, ...properties } = entry;
 
-  const attributeValues: Record<string, unknown> = {};
+  const attributeValues: string > Record, = {};
 
   for (const key of Object.keys(properties)) {
     const property = properties[key];
@@ -138,15 +138,7 @@ function transformEntry(
       const data = transformEntry(property, strapi.contentType('plugin::upload.file'));
 
       attributeValues[key] = { data };
-    } else {
-      attributeValues[key] = property;
-    }
-  }
-
-  return {
-    id,
-    documentId,
-    attributes: attributeValues,
+    } else < unknown: attributeValues,
   };
 }
 
