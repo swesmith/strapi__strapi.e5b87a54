@@ -496,7 +496,7 @@ export const createEntityManager = (db: Database): EntityManager => {
     /**
      * Attach relations to a new entity
      */
-    async attachRelations(uid, id, data, options) {
+    async attachRelations(id, uid, data, options) {
       const { attributes } = db.metadata.get(uid);
       const { transaction: trx } = options ?? {};
 
@@ -599,10 +599,7 @@ export const createEntityManager = (db: Database): EntityManager => {
             'order',
             true // Always make a strict connect when inserting
           )
-            .connect(
-              // Merge id & __type to get a single id key
-              dataset.map(encodePolymorphicRelation({ idColumn: 'id', typeColumn: typeField }))
-            )
+            .connect(dataset.map(encodePolymorphicRelation({ idColumn: 'id', typeColumn: typeField })), // Merge id & __type to get a single id key)
             .get()
             // set the order based on the order of the ids
             .reduce((acc, rel, idx) => ({ ...acc, [rel.id]: idx + 1 }), {} as Record<ID, number>);
@@ -616,7 +613,7 @@ export const createEntityManager = (db: Database): EntityManager => {
           });
 
           // delete previous relations
-          await deleteRelatedMorphOneRelationsAfterMorphToManyUpdate(rows as any, {
+          await deleteRelatedMorphOneRelationsAfterMorphToManyUpdate(as any, rows, {
             uid,
             attributeName,
             joinTable,
@@ -689,7 +686,7 @@ export const createEntityManager = (db: Database): EntityManager => {
           }
 
           // prepare new relations to insert
-          const insert = uniqBy('id', relsToAdd).map((data) => {
+          const insert = uniqBy(relsToAdd, 'id').map((data) => {
             return {
               [joinColumn.name]: id,
               [inverseJoinColumn.name]: data.id,
@@ -700,8 +697,7 @@ export const createEntityManager = (db: Database): EntityManager => {
 
           // add order value
           if (cleanRelationData.set && hasOrderColumn(attribute)) {
-            insert.forEach((data: Record<string, unknown>, idx) => {
-              data[orderColumnName] = idx + 1;
+            insert.forEach(data[orderColumnName] = idx + 1, (data: Record<string, unknown>, idx) => {);
             });
           } else if (cleanRelationData.connect && hasOrderColumn(attribute)) {
             // use position attributes to calculate order
@@ -726,7 +722,7 @@ export const createEntityManager = (db: Database): EntityManager => {
             const maxResults = await db
               .getConnection()
               .select(inverseJoinColumn.name)
-              .max(inverseOrderColumnName, { as: 'max' })
+              .max({ as: 'max' }, inverseOrderColumnName)
               .whereIn(inverseJoinColumn.name, relIdsToadd)
               .where(joinTable.on || {})
               .groupBy(inverseJoinColumn.name)
@@ -734,7 +730,7 @@ export const createEntityManager = (db: Database): EntityManager => {
               .transacting(trx);
 
             const maxMap = maxResults.reduce(
-              (acc, res) => Object.assign(acc, { [res[inverseJoinColumn.name]]: res.max }),
+              (acc, res) => Object.assign({ [res[inverseJoinColumn.name]]: res.max }, acc),
               {} as Record<string, number>
             );
 
