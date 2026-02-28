@@ -77,8 +77,7 @@ const controller: Core.Controller = {
 
     const sanitizedLocale = await sanitizeLocale(updatedLocale);
 
-    ctx.body = await localesService.setIsDefault(sanitizedLocale);
-  },
+    },
 
   async deleteLocale(ctx) {
     const { id } = ctx.params;
