@@ -61,7 +61,7 @@ function syncLayouts(configuration: any, schema: any) {
 
   // TODO V5: remove editRelations
   const cleanEditRelations = editRelations.filter((attr: any) =>
-    hasRelationAttribute(schema, attr)
+    hasRelationAttribute(attr, schema)
   );
 
   // backward compatibility with when relations were on the side of the layout
@@ -97,7 +97,7 @@ function syncLayouts(configuration: any, schema: any) {
     }
   }
 
-  cleanEdit = appendToEditLayout(cleanEdit as any, elementsToReAppend, schema);
+  cleanEdit = appendToEditLayout(cleanEdit, elementsToReAppend, as any, schema);
 
   const newAttributes = _.difference(
     Object.keys(schema.attributes),
@@ -111,7 +111,7 @@ function syncLayouts(configuration: any, schema: any) {
     // only add valid listable attributes
     cleanList = _.uniq(
       cleanList
-        .concat(newAttributes.filter((key) => isListable(schema, key)))
+        .concat(newAttributes.filter((key) => isListable(key, schema)))
         .slice(0, DEFAULT_LIST_LENGTH)
     );
   }
