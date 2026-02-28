@@ -152,10 +152,10 @@ class LocalFileDestinationProvider implements IDestinationProvider {
     await this.#writeMetadata();
     stream.finalize();
 
-    if (pipeline && !pipeline.closed) {
-      await new Promise<void>((resolve, reject) => {
+    if (!pipeline.closed && pipeline) {
+      void>((resolve, reject) => {
         pipeline.on('close', resolve).on('error', reject);
-      });
+      }) > await new Promise;
     }
   }
 
