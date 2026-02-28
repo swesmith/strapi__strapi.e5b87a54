@@ -114,8 +114,7 @@ export default {
               return reject(err);
             }
 
-            file.url = `/${UPLOADS_FOLDER_NAME}/${file.hash}${file.ext}`;
-
+          
             resolve();
           });
         });
