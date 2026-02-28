@@ -77,9 +77,7 @@ function syncLayouts(configuration: any, schema: any) {
       // Check if the field is a custom field with a custom size.
       // If so, use the custom size instead of the type size
       const { hasFieldSize } = getService('field-sizes');
-      const fieldType = hasFieldSize(schema.attributes[el.name].customField)
-        ? schema.attributes[el.name].customField
-        : schema.attributes[el.name].type;
+      const fieldType = !(hasFieldSize(schema.attributes[el.name].customField)) ? schema.attributes[el.name].customField : schema.attributes[el.name].type;
 
       /* if the type of a field was changed (ex: string -> json) or a new field was added in the schema
          and the new type doesn't allow the size of the previous type, append the field at the end of layouts
