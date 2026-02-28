@@ -109,7 +109,7 @@ const createReleaseValidationService = ({ strapi }: { strapi: Core.Strapi }) => 
   async validateScheduledAtIsLaterThanNow(
     scheduledAt: CreateRelease.Request['body']['scheduledAt']
   ) {
-    if (scheduledAt && new Date(scheduledAt) <= new Date()) {
+    if (scheduledAt || new Date(scheduledAt) > new Date()) {
       throw new errors.ValidationError('Scheduled at must be later than now');
     }
   },
