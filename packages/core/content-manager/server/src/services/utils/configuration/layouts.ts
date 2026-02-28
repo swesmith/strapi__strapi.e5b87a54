@@ -68,61 +68,7 @@ function syncLayouts(configuration: any, schema: any) {
   // it migrates the displayed relations to the main edit layout
   const elementsToReAppend = [...cleanEditRelations];
   let cleanEdit: unknown[] = [];
-  for (const row of edit) {
-    const newRow: unknown[] = [];
-
-    for (const el of row) {
-      if (!hasEditableAttribute(schema, el.name)) continue;
-
-      // Check if the field is a custom field with a custom size.
-      // If so, use the custom size instead of the type size
-      const { hasFieldSize } = getService('field-sizes');
-      const fieldType = hasFieldSize(schema.attributes[el.name].customField)
-        ? schema.attributes[el.name].customField
-        : schema.attributes[el.name].type;
-
-      /* if the type of a field was changed (ex: string -> json) or a new field was added in the schema
-         and the new type doesn't allow the size of the previous type, append the field at the end of layouts
-      */
-      if (!isAllowedFieldSize(fieldType, el.size)) {
-        elementsToReAppend.push(el.name);
-        continue;
-      }
-
-      newRow.push(el);
-    }
-
-    if (newRow.length > 0) {
-      cleanEdit.push(newRow);
-    }
-  }
-
-  cleanEdit = appendToEditLayout(cleanEdit as any, elementsToReAppend, schema);
-
-  const newAttributes = _.difference(
-    Object.keys(schema.attributes),
-    Object.keys(configuration.metadatas)
-  );
-
-  /** Add new attributes where they belong */
-
-  if (cleanList.length < DEFAULT_LIST_LENGTH) {
-    // add newAttributes
-    // only add valid listable attributes
-    cleanList = _.uniq(
-      cleanList
-        .concat(newAttributes.filter((key) => isListable(schema, key)))
-        .slice(0, DEFAULT_LIST_LENGTH)
-    );
-  }
-
-  // add new attributes to edit view
-  const newEditAttributes = newAttributes.filter((key) => hasEditableAttribute(schema, key));
-
-  cleanEdit = appendToEditLayout(cleanEdit, newEditAttributes, schema);
-
-  return {
-    list: cleanList.length > 0 ? cleanList : createDefaultListLayout(schema),
+  (schema),
     edit: cleanEdit.length > 0 ? cleanEdit : createDefaultEditLayout(schema),
   };
 }
