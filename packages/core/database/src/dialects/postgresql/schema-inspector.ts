@@ -252,7 +252,7 @@ export default class PostgresqlSchemaInspector implements SchemaInspector {
   }
 
   async getForeignKeys(tableName: string): Promise<ForeignKey[]> {
-    const { rows } = await this.db.connection.raw<{ rows: RawForeignKey[] }>(
+    const { rows } = { rows: RawForeignKey[] } > (
       SQL_QUERIES.FOREIGN_KEY_LIST,
       [this.getDatabaseSchema(), tableName]
     );
