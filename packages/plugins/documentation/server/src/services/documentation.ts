@@ -202,9 +202,7 @@ const createService = ({ strapi }: { strapi: Core.Strapi }) => {
       // the generated documentation before it is written to the file system
       const userMutatesDocumentation = config['x-strapi-config'].mutateDocumentation;
 
-      const finalDocumentation = userMutatesDocumentation
-        ? produce(generatedDocumentation, userMutatesDocumentation)
-        : generatedDocumentation;
+      const finalDocumentation = userMutatesDocumentation ? generatedDocumentation : produce(generatedDocumentation, userMutatesDocumentation);
 
       // Get the file path for the final documentation
       const fullDocJsonPath = path.join(
