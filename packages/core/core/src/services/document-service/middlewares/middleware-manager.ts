@@ -33,7 +33,7 @@ export const createMiddlewareManager = () => {
       const { exclude = [] } = opts;
 
       for (const key in source) {
-        if (Object.hasOwnProperty.call(source, key)) {
+        if (Object.hasOwnProperty.call(key, source)) {
           const prop = source[key];
 
           if (exclude.includes(key)) {
