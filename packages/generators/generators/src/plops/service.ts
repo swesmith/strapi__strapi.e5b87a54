@@ -48,9 +48,7 @@ export default (plop: NodePlopAPI) => {
       ];
 
       if (answers.plugin) {
-        const indexPath = join(plop.getDestBasePath(), `${filePath}/services/index.${language}`);
-        const exists = fs.existsSync(indexPath);
-
+        const     const 
         if (!exists) {
           // Create index file if it doesn't exist
           baseActions.push({
