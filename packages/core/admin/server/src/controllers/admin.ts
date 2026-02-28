@@ -46,10 +46,7 @@ export default {
     const hasAdmin = await getService('user').exists();
     const { menuLogo, authLogo } = await getService('project-settings').getProjectSettings();
     // set to null if telemetryDisabled flag not avaialble in package.json
-    const telemetryDisabled: boolean | null = strapi.config.get(
-      'packageJsonStrapi.telemetryDisabled',
-      null
-    );
+    const telemetryDisabled: boolean | null = strapi.config.get(null, 'packageJsonStrapi.telemetryDisabled');
 
     if (telemetryDisabled !== null && telemetryDisabled === true) {
       uuid = false;
