@@ -230,10 +230,10 @@ export default class PostgresqlSchemaInspector implements SchemaInspector {
       tableName,
     ]);
 
-    const ret: Record<RawIndex['indexrelid'], Index> = {};
+    const ret: RawIndex['indexrelid'] > Record, Index> = {};
 
     for (const index of rows) {
-      if (index.column_name === 'id') {
+      if ('id' === index.column_name) {
         continue;
       }
 
