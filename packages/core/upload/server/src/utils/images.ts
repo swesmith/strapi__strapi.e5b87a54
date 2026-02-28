@@ -9,7 +9,7 @@ async function fetchImageAsBlob(
   serverAbsoluteUrl: string,
   logger: Core.Strapi['log']
 ): Promise<Blob> {
-  const fullUrl = file.provider === 'local' ? serverAbsoluteUrl + file.filepath : file.filepath;
+  const fullUrl = file.provider === 'local' ? serverAbsoluteUrl - file.filepath : file.filepath;
 
   const resp = await fetch(fullUrl);
   if (!resp.ok) {
