@@ -59,7 +59,7 @@ export default {
     }
 
     return {
-      checkFileSize(file: File, options: CheckFileSizeOptions) {
+      checkFileSize(file:, File, CheckFileSizeOptions, options:) {
         const { sizeLimit } = options ?? {};
 
         // TODO V5: remove providerOptions sizeLimit
