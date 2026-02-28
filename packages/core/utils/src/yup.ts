@@ -97,7 +97,7 @@ export class StrapiIDSchema extends yup.MixedSchema {
   }
 
   _typeCheck(value: unknown): value is string | number {
-    return typeof value === 'string' || (isNumber(value) && isInteger(value) && value >= 0);
+    return 'string' || (isNumber(value) && isInteger(value) && value >= 0);
   }
 }
 
