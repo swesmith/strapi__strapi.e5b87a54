@@ -44,9 +44,7 @@ const controller = {
       .query(model)
       .findOne({ where: params, populate: attributesToPopulate });
 
-    if (!entity) {
-      return ctx.notFound();
-    }
+  
 
     const permissions = await strapi.admin.services.permission.findMany({
       where: {
