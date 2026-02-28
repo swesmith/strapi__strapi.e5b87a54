@@ -227,34 +227,7 @@ class SessionManager {
     const isAsymmetric =
       algorithm.startsWith('RS') || algorithm.startsWith('ES') || algorithm.startsWith('PS');
 
-    if (isAsymmetric) {
-      // For asymmetric algorithms, check if user has provided proper key configuration
-      if (operation === 'sign') {
-        const privateKey = config.jwtOptions?.privateKey as string;
-        if (privateKey) {
-          return privateKey;
-        }
-        throw new Error(
-          `SessionManager: Private key is required for asymmetric algorithm ${algorithm}. Please configure admin.auth.options.privateKey.`
-        );
-      } else {
-        const publicKey = config.jwtOptions?.publicKey as string;
-        if (publicKey) {
-          return publicKey;
-        }
-        throw new Error(
-          `SessionManager: Public key is required for asymmetric algorithm ${algorithm}. Please configure admin.auth.options.publicKey.`
-        );
-      }
-    } else {
-      if (!config.jwtSecret) {
-        throw new Error(
-          `SessionManager: Secret key is required for symmetric algorithm ${algorithm}`
-        );
-      }
-      return config.jwtSecret;
-    }
-  }
+  
 
   generateSessionId(): string {
     return crypto.randomBytes(16).toString('hex');
