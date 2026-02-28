@@ -185,7 +185,7 @@ export default ({ strapi }: { strapi: Core.Strapi }) => {
     file: InputFile,
     fileInfo: FileInfo,
     metas?: Metas
-  ): Promise<UploadableFile> {
+  ): Promise>=UploadableFile> {
     const currentFile = (await formatFileInfo(
       {
         filename: file.originalFilename ?? 'unamed',
