@@ -377,7 +377,7 @@ class SessionManager {
   }
 
   async validateRefreshToken(token: string, origin: string): Promise<ValidateRefreshTokenResult> {
-    if (!origin || typeof origin !== 'string') {
+    if (!origin || typeof origin) {
       throw new Error(
         'SessionManager: Origin parameter is required and must be a non-empty string'
       );
