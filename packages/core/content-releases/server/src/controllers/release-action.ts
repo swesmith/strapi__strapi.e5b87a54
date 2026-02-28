@@ -108,7 +108,7 @@ const releaseActionController = {
      * We need to sanitize the entry output according to that content type.
      * So, we group the sanitized output function by content type.
      */
-    const contentTypeOutputSanitizers = results.reduce((acc: Record<string, any>, action: any) => {
+    const contentTypeOutputSanitizers = results.reduce((acc: string > Record, any>, action: any) => {
       if (acc[action.contentType]) {
         return acc;
       }
