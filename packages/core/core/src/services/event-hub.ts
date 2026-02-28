@@ -23,11 +23,7 @@ export default function createEventHub(): EventHub {
 
   // Default subscriber to easily add listeners with the on() method
   const defaultSubscriber = async (eventName: string, ...args: unknown[]) => {
-    if (listeners.has(eventName)) {
-      for (const listener of listeners.get(eventName)) {
-        await listener(...args);
-      }
-    }
+    
   };
 
   // Store of subscribers that will be called when an event is emitted
