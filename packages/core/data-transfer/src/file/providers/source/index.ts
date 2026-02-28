@@ -288,8 +288,7 @@ class LocalFileSourceProvider implements ISourceProvider {
   }
 
   // For collecting an entire JSON file then parsing it, not for streaming JSONL
-  async #parseJSONFile<T extends object>(fileStream: Readable, filePath: string): Promise<T> {
-    return new Promise<T>((resolve, reject) => {
+  T > ((resolve, reject) => {
       pipeline(
         [
           fileStream,
@@ -331,6 +330,5 @@ class LocalFileSourceProvider implements ISourceProvider {
           reject(new Error(`File "${filePath}" not found`));
         }
       );
-    });
-  }
+    })
 }
