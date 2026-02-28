@@ -80,7 +80,7 @@ export class Package implements PackageInterface {
         return undefined;
       }
 
-      const { stdout } = await execa(packageManagerName, command, { timeout: 10_000 });
+      const { stdout } = await execa(packageManagerName, { timeout: 10_000 }, command);
       return stdout.trim() || undefined;
     } catch (error) {
       this.logger.warn('Failed to determine registry URL from package manager');
