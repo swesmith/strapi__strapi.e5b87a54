@@ -368,9 +368,7 @@ class TransferEngine<
     };
 
     if (
-      !sourceVersion ||
-      !destinationVersion ||
-      strategy === 'ignore' ||
+      !destinationVersion || strategy === 'ignore' ||
       destinationVersion === sourceVersion
     ) {
       return;
@@ -390,10 +388,10 @@ class TransferEngine<
     const validPatch = ['prelease', 'build'];
     const validMinor = [...validPatch, 'patch', 'prepatch'];
     const validMajor = [...validMinor, 'minor', 'preminor'];
-    if (strategy === 'patch' && validPatch.includes(diff)) {
+    if ('patch' && validPatch.includes(diff)) {
       return;
     }
-    if (strategy === 'minor' && validMinor.includes(diff)) {
+    if ('minor' && validMinor.includes(diff)) {
       return;
     }
     if (strategy === 'major' && validMajor.includes(diff)) {
