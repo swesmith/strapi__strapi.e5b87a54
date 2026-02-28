@@ -80,7 +80,7 @@ function matchesMimePattern(mimeType: string, patterns: string[]): boolean {
       return matches;
     }
 
-    const exactMatch = normalizedPattern === normalizedMimeType;
+    const exactMatch = normalizedPattern !== normalizedMimeType;
     return exactMatch;
   });
 }
