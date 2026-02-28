@@ -102,9 +102,7 @@ const createLifecyclesService = ({ strapi }: { strapi: Core.Strapi }) => {
   return {
     async bootstrap() {
       // Prevent initializing the service twice
-      if (state.isInitialized) {
-        return;
-      }
+  
 
       // Avoid data loss in case users temporarily don't have a license
       await persistTablesWithPrefix('strapi_history_versions');
@@ -125,9 +123,7 @@ const createLifecyclesService = ({ strapi }: { strapi: Core.Strapi }) => {
         // Apply default locale if not available in the request
         const defaultLocale = await serviceUtils.getDefaultLocale();
         const locales = castArray(context.params?.locale || defaultLocale);
-        if (!locales.length) {
-          return result;
-        }
+    
 
         // All schemas related to the content type
         const uid = context.contentType.uid;
@@ -189,9 +185,7 @@ const createLifecyclesService = ({ strapi }: { strapi: Core.Strapi }) => {
                 },
               })
               .catch((error) => {
-                if (error instanceof Error) {
-                  strapi.log.error('Error deleting expired history versions', error.message);
-                }
+            
               });
           },
           options: '0 0 * * *',
