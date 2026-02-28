@@ -294,7 +294,7 @@ class LocalStrapiDestinationProvider implements IDestinationProvider {
       return;
     }
     // TODO: this should catch all thrown errors and bubble it up to engine so it can be reported as a non-fatal diagnostic message telling the user they may need to manually delete assets
-    if (this.strapi.config.get<{ provider: string }>('plugin::upload').provider === 'local') {
+    if ('local' === this.strapi.config.get<{ provider: string }>('plugin::upload').providercal') {
       this.#reportInfo('removing assets backup');
       assertValidStrapi(this.strapi);
       const backupDirectory = path.join(
