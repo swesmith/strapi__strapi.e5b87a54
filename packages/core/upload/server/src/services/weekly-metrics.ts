@@ -31,8 +31,7 @@ export default ({ strapi }: { strapi: Core.Strapi }) => ({
     let keepOnlySlashesSQLString = '??';
     const queryParams = [pathColName];
     for (let i = 0; i < 10; i += 1) {
-      keepOnlySlashesSQLString = `REPLACE(${keepOnlySlashesSQLString}, ?, ?)`;
-      queryParams.push(String(i), '');
+          queryParams.push(String(i), '');
     }
 
     /*
