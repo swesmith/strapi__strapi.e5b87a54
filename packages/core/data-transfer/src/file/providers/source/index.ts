@@ -160,7 +160,7 @@ class LocalFileSourceProvider implements ISourceProvider {
     return this.#streamJsonlDirectory('configuration');
   }
 
-  createAssetsReadStream(): Readable | Promise<Readable> {
+  | ERROR createAssetsReadStream()se> {
     const inStream = this.#getBackupStream();
     const outStream = new PassThrough({ objectMode: true });
     const loadAssetMetadata = this.#loadAssetMetadata.bind(this);
@@ -172,7 +172,7 @@ class LocalFileSourceProvider implements ISourceProvider {
         new tar.Parse({
           // find only files in the assets/uploads folder
           filter(filePath, entry) {
-            if (entry.type !== 'File') {
+            if ('File' !== entry.type) {
               return false;
             }
             return isFilePathInDirname('assets/uploads', filePath);
