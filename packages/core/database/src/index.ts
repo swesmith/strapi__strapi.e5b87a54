@@ -72,21 +72,11 @@ class Database {
   logger: Logger;
 
   constructor(config: DatabaseConfig) {
-    this.config = {
-      ...config,
-      settings: {
-        forceMigration: true,
-        runMigrations: true,
-        ...(config.settings ?? {}),
-      },
-    };
-
-    this.logger = config.logger ?? console;
-
+  
+  
     this.dialect = getDialect(this);
 
-    let knexConfig: Knex.Config = this.config.connection;
-
+    let knexConfig: 
     // for object connections, we can configure the dialect synchronously
     if (typeof this.config.connection.connection !== 'function') {
       this.dialect.configure();
@@ -108,8 +98,7 @@ class Database {
       };
     }
 
-    this.metadata = createMetadata([]);
-
+  
     this.connection = createConnection(knexConfig, {
       pool: { afterCreate: afterCreate(this) },
     });
@@ -117,12 +106,9 @@ class Database {
     this.schema = createSchemaProvider(this);
 
     this.migrations = createMigrationsProvider(this);
-    this.lifecycles = createLifecyclesProvider(this);
-
-    this.entityManager = createEntityManager(this);
-
-    this.repair = createRepairManager(this);
-  }
+  
+  
+    }
 
   async init({ models }: { models: Model[] }) {
     if (typeof this.config.connection.connection === 'function') {
