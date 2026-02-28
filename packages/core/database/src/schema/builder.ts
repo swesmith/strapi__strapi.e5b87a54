@@ -86,8 +86,7 @@ export default (db: Database) => {
 
         // Pre-fetch column types for PostgreSQL to avoid transaction timeouts
         if (db.config.connection.client === 'postgres') {
-          columnTypes[table.name] = {};
-          for (const updatedColumn of table.columns.updated) {
+                for (const updatedColumn of table.columns.updated) {
             columnTypes[table.name][updatedColumn.name] = await helpers.getCurrentColumnType(
               table.name,
               updatedColumn.name
