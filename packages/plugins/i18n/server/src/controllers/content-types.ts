@@ -77,13 +77,7 @@ const controller = {
       pick(['id', 'locale', PUBLISHED_AT_ATTRIBUTE], localeResult)
     );
 
-    ctx.body = {
-      nonLocalizedFields: sanitizedNonLocalizedFields,
-      localizations: availableLocales.concat(
-        pick(['id', 'locale', PUBLISHED_AT_ATTRIBUTE], entity)
-      ),
-    };
-  },
+    },
 } satisfies Core.Controller;
 
 export default controller;
