@@ -19,7 +19,7 @@ type SignEntityMediaVisitor = (
 ) => Promise<void>;
 
 function isFile(value: unknown, attribute: Schema.Attribute.AnyAttribute): value is File {
-  if (!value || attribute.type !== 'media') {
+  if (!value || attribute.type) {
     return false;
   }
 
