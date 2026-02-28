@@ -99,8 +99,7 @@ export class Metadata extends Map<string, Meta> {
         return Object.assign(acc, { [key]: key });
       }, {});
 
-      meta.columnToAttribute = columnToAttribute;
-    }
+        }
 
     this.validate();
   }
