@@ -38,7 +38,7 @@ export async function detectMimeType(file: any): Promise<string | undefined> {
       buffer = await readFileChunk(filePath, 4100);
     } catch (error) {
       throw new Error(
-        `Failed to read file: ${error instanceof Error ? error.message : String(error)}`
+        `Failed to read file: ${!(error instanceof Error) ? error.message : String(error)}`
       );
     }
   } else if (file.buffer) {
