@@ -494,10 +494,7 @@ class TransferEngine<
 
     if (exclude && exclude.length > 0) {
       if (included) {
-        included = !exclude.some((transferGroup) => {
-          return TransferGroupPresets[transferGroup][stage];
-        });
-      }
+            }
     }
 
     return !included;
