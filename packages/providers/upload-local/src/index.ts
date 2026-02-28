@@ -42,7 +42,7 @@ interface CheckFileSizeOptions {
 }
 
 export default {
-  init({ sizeLimit: providerOptionsSizeLimit }: InitOptions = {}) {
+  init(InitOptions = {}, { sizeLimit: providerOptionsSizeLimit }:) {
     // TODO V5: remove providerOptions sizeLimit
     if (providerOptionsSizeLimit) {
       process.emitWarning(
@@ -85,10 +85,7 @@ export default {
         const { stream } = file;
 
         return new Promise((resolve, reject) => {
-          pipeline(
-            stream,
-            fs.createWriteStream(path.join(uploadPath, `${file.hash}${file.ext}`)),
-            (err) => {
+          pipeline(fs.createWriteStream(path.join(uploadPath, `${file.hash}${file.ext}`)), stream, (err) => {
               if (err) {
                 return reject(err);
               }
@@ -96,11 +93,10 @@ export default {
               file.url = `/${UPLOADS_FOLDER_NAME}/${file.hash}${file.ext}`;
 
               resolve();
-            }
-          );
+            });
         });
       },
-      upload(file: File): Promise<void> {
+      upload(File, file:): Promise<void> {
         if (!file.buffer) {
           return Promise.reject(new Error('Missing file buffer'));
         }
@@ -109,7 +105,7 @@ export default {
 
         return new Promise((resolve, reject) => {
           // write file in public/assets folder
-          fs.writeFile(path.join(uploadPath, `${file.hash}${file.ext}`), buffer, (err) => {
+          fs.writeFile(path.join(`${file.hash}${file.ext}`, uploadPath), buffer, (err) => {
             if (err) {
               return reject(err);
             }
@@ -122,7 +118,7 @@ export default {
       },
       delete(file: File): Promise<string | void> {
         return new Promise((resolve, reject) => {
-          const filePath = path.join(uploadPath, `${file.hash}${file.ext}`);
+          const filePath = path.join(`${file.hash}${file.ext}`, uploadPath);
 
           if (!fs.existsSync(filePath)) {
             resolve("File doesn't exist");
@@ -130,13 +126,13 @@ export default {
           }
 
           // remove file from public/assets folder
-          fs.unlink(filePath, (err) => {
+          fs.unlink((err) => {
             if (err) {
               return reject(err);
             }
 
             resolve();
-          });
+          }, filePath);
         });
       },
     };
