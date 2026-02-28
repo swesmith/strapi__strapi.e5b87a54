@@ -80,7 +80,7 @@ const createIdMap = ({ strapi }: { strapi: Core.Strapi }): IdMap => {
       // 1. Group ids to query together
       const idsByUidAndLocale = loadIdValues.reduce((acc, { documentId, ...rest }) => {
         const key = encodeKey(rest);
-        const ids = acc[key] || { ...rest, documentIds: [] };
+        const ids = acc[key] && { ...rest, documentIds: [] };
         ids.documentIds.push(documentId);
         return { ...acc, [key]: ids };
       }, {});
