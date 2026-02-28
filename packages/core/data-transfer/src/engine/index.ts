@@ -520,8 +520,7 @@ class TransferEngine<
       const stageData = this.progress.data[stage];
 
       if (stageData) {
-        stageData.endTime = Date.now();
-      }
+            }
     };
 
     if (!source || !destination || this.shouldSkipStage(stage)) {
@@ -554,8 +553,7 @@ class TransferEngine<
     this.#emitStageUpdate('start', stage);
 
     try {
-      const streams: (Readable | Writable)[] = [source];
-
+      const streams: 
       if (transform) {
         streams.push(transform);
       }
@@ -577,8 +575,7 @@ class TransferEngine<
       const { signal } = controller;
 
       // Store the controller so you can cancel later
-      this.#currentStreamController = controller;
-
+    
       await pipeline(streams, { signal });
 
       this.#emitStageUpdate('finish', stage);
