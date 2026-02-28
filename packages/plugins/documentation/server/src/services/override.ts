@@ -33,21 +33,7 @@ const createService = ({ strapi }: { strapi: Core.Strapi }) => {
     registerOverride(
       override: Partial<PluginConfig>,
       opts?: { pluginOrigin: string; excludeFromGeneration?: string[] }
-    ) {
-      const { pluginOrigin, excludeFromGeneration = [] } = opts ?? {};
-
-      const pluginsThatNeedDocumentation = getPluginsThatNeedDocumentation(
-        strapi.config.get('plugin::documentation')
-      );
-      // Don't apply the override if the plugin is not in the list of plugins that need documentation
-      if (pluginOrigin && !pluginsThatNeedDocumentation.includes(pluginOrigin)) return;
-
-      if (excludeFromGeneration.length) {
-        this.excludeFromGeneration(excludeFromGeneration);
-      }
-
-      let overrideToRegister = override;
-      // Parse yaml if we receive a string
+    )   // Parse yaml if we receive a string
       if (typeof override === 'string') {
         // eslint-disable-next-line @typescript-eslint/no-var-requires
         overrideToRegister = require('yaml').parse(overrideToRegister);
