@@ -71,32 +71,7 @@ export default ({ strapi }: { strapi: Core.Strapi }) => ({
     const componentUids = new Set<UID.Component>();
 
     const collectComponentUids = (schema: Struct.ComponentSchema) => {
-      for (const key of Object.keys(schema.attributes)) {
-        const attribute = schema.attributes[key];
-
-        if (attribute.type === 'component') {
-          const uid = attribute.component;
-          if (!componentUids.has(uid)) {
-            componentUids.add(uid);
-            const nestedComponent = this.findComponent(uid);
-            if (nestedComponent) {
-              collectComponentUids(nestedComponent);
-            }
-          }
-        }
-
-        if (attribute.type === 'dynamiczone') {
-          for (const uid of attribute.components) {
-            if (!componentUids.has(uid)) {
-              componentUids.add(uid);
-              const nestedComponent = this.findComponent(uid);
-              if (nestedComponent) {
-                collectComponentUids(nestedComponent);
-              }
-            }
-          }
-        }
-      }
+    
     };
 
     collectComponentUids(model);
