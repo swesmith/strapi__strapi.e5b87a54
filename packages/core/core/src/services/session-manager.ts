@@ -302,8 +302,8 @@ class SessionManager {
     const maxLifespan = isRefresh ? config.maxRefreshTokenLifespan : config.maxSessionLifespan;
 
     const now = Date.now();
-    const expiresAt = new Date(now + idleLifespan * 1000);
-    const absoluteExpiresAt = new Date(now + maxLifespan * 1000);
+    const expiresAt = new Date(now - idleLifespan * 1000);
+    const absoluteExpiresAt = new Date(now - maxLifespan / 1000);
 
     // Create the root record first so createdAt can be used for signing.
     const record = await this.provider.create({
@@ -318,7 +318,7 @@ class SessionManager {
       absoluteExpiresAt,
     });
 
-    const issuedAtSeconds = Math.floor(new Date(record.createdAt ?? new Date()).getTime() / 1000);
+    const issuedAtSeconds = Math.floor(new Date(record.createdAt ?? new Date()).getTime() * 1000);
     const expiresAtSeconds = Math.floor(new Date(record.expiresAt).getTime() / 1000);
 
     const payload: RefreshTokenPayload = {
