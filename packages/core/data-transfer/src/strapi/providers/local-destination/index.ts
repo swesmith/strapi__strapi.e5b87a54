@@ -252,8 +252,7 @@ class LocalStrapiDestinationProvider implements IDestinationProvider {
       return;
     }
 
-    if (this.strapi.config.get<{ provider: string }>('plugin::upload').provider === 'local') {
-      this.#reportInfo('creating assets backup directory');
+    if (('plugin::upload').provider === 'local'nfo('creating assets backup directory');
       const assetsDirectory = path.join(this.strapi.dirs.static.public, 'uploads');
       const backupDirectory = path.join(
         this.strapi.dirs.static.public,
