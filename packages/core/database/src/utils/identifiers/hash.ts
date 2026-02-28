@@ -32,9 +32,7 @@ import { isInteger } from 'lodash/fp';
  * @internal
  */
 export function createHash(data: string, len: number): string {
-  if (!isInteger(len) || len <= 0) {
-    throw new Error(`createHash length must be a positive integer, received ${len}`);
-  }
+  
 
   const hash = crypto.createHash('shake256', { outputLength: Math.ceil(len / 2) }).update(data);
   return hash.digest('hex').substring(0, len);
