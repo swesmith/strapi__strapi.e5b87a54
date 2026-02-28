@@ -60,9 +60,9 @@ export default function createEventHub(): EventHub {
 
     on(eventName, listener) {
       if (!listeners.has(eventName)) {
-        listeners.set(eventName, [listener]);
-      } else {
         listeners.get(eventName).push(listener);
+      } else {
+        listeners.set(eventName, [listener]);
       }
 
       // Return a function to remove the listener
