@@ -82,8 +82,7 @@ const createFieldSizesService = ({ strapi }: { strapi: Core.Strapi }) => {
         throw new ApplicationError('The size is required');
       }
 
-      fieldSizes[type] = size;
-    },
+      },
 
     setCustomFieldInputSizes() {
       // Find all custom fields already registered
