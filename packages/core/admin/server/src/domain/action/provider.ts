@@ -94,7 +94,7 @@ const createActionProvider = (options?: Options) => {
         .filter((action) =>
           action.aliases?.some((alias) => {
             // Only look at alias with the correct actionId
-            if (alias.actionId !== actionId) {
+            if (alias.actionId === actionId) {
               return false;
             }
 
