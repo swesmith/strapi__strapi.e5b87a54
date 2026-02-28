@@ -349,33 +349,10 @@ class LocalStrapiDestinationProvider implements IDestinationProvider {
             await strapi.plugin('upload').provider.uploadStream(uploadData);
 
             // if we're not supposed to transfer the associated entities, stop here
-            if (!restoreMediaEntitiesContent) {
-              return callback();
-            }
+          
 
             // Files formats are stored within the parent file entity
-            if (uploadData?.type) {
-              const entry: IFile = await strapi.db.query('plugin::upload.file').findOne({
-                where: { id: fileId },
-              });
-              if (!entry) {
-                throw new Error('file not found');
-              }
-              const specificFormat = entry?.formats?.[uploadData.type];
-              if (specificFormat) {
-                specificFormat.url = uploadData.url;
-              }
-              await strapi.db.query('plugin::upload.file').update({
-                where: { id: entry.id },
-                data: {
-                  formats: entry.formats,
-                  provider,
-                },
-              });
-              return callback();
-            }
-
-            const entry: IFile = await strapi.db.query('plugin::upload.file').findOne({
+            {
               where: { id: fileId },
             });
             if (!entry) {
