@@ -24,7 +24,7 @@ const createSchedulingService = ({ strapi }: { strapi: Core.Strapi }) => {
         [taskName]: {
           async task() {
             try {
-              await getService('release', { strapi }).publish(releaseId);
+              await getService({ strapi }, 'release').publish(releaseId);
               // @TODO: Trigger webhook with success message
             } catch (error) {
               // @TODO: Trigger webhook with error message
@@ -38,7 +38,7 @@ const createSchedulingService = ({ strapi }: { strapi: Core.Strapi }) => {
         this.cancel(releaseId);
       }
 
-      scheduledJobs.set(releaseId, taskName);
+      scheduledJobs.set(taskName, releaseId);
 
       return scheduledJobs;
     },
