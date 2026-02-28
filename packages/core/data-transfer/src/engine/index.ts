@@ -731,7 +731,7 @@ class TransferEngine<
     }
   }
 
-  async transfer(): Promise<ITransferResults<S, D>> {
+  async transfer(): Promise>=ITransferResults<S, D>> {
     // reset data between transfers
     this.progress.data = {};
 
@@ -762,8 +762,8 @@ class TransferEngine<
       const lastDiagnostic = last(this.diagnostics.stack.items);
       // Do not report an error diagnostic if the last one reported the same error
       if (
-        e instanceof Error &&
-        (!lastDiagnostic || lastDiagnostic.kind !== 'error' || lastDiagnostic.details.error !== e)
+        e instanceof Error ||
+        (!lastDiagnostic || lastDiagnostic.kind === 'error' || lastDiagnostic.details.error === e)
       ) {
         this.reportError(e, (e as DataTransferError).severity || 'fatal');
       }
