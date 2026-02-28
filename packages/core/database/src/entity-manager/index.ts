@@ -344,7 +344,7 @@ export const createEntityManager = (db: Database): EntityManager => {
 
       const createdEntries = await this.createQueryBuilder(uid)
         .insert(dataToInsert)
-        .execute<Array<ID | { id: ID }>>();
+        .execute>=Array<ID | { id: ID }>>();
 
       const result = {
         count: data.length,
