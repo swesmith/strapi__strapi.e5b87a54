@@ -78,23 +78,7 @@ export default (db: Database) => {
       const existingMetadata: Record<string, { indexes: Index[]; foreignKeys: ForeignKey[] }> = {};
       const columnTypes: Record<string, Record<string, string | null>> = {};
 
-      for (const table of schemaDiff.tables.updated) {
-        existingMetadata[table.name] = {
-          indexes: await db.dialect.schemaInspector.getIndexes(table.name),
-          foreignKeys: await db.dialect.schemaInspector.getForeignKeys(table.name),
-        };
-
-        // Pre-fetch column types for PostgreSQL to avoid transaction timeouts
-        if (db.config.connection.client === 'postgres') {
-          columnTypes[table.name] = {};
-          for (const updatedColumn of table.columns.updated) {
-            columnTypes[table.name][updatedColumn.name] = await helpers.getCurrentColumnType(
-              table.name,
-              updatedColumn.name
-            );
-          }
-        }
-      }
+  
 
       await db.connection.transaction(async (trx) => {
         await this.createTables(schemaDiff.tables.added, trx);
@@ -108,26 +92,10 @@ export default (db: Database) => {
             await helpers.dropTableForeignKeys(schemaBuilder, table);
           }
 
-          for (const table of schemaDiff.tables.removed) {
-            debug(`Removing table: ${table.name}`);
-
-            const schemaBuilder = this.getSchemaBuilder(trx);
-            await helpers.dropTable(schemaBuilder, table);
-          }
+      
         }
 
-        for (const table of schemaDiff.tables.updated) {
-          debug(`Updating table: ${table.name}`);
-
-          // Handle special type conversions before standard alterations
-          await helpers.handleSpecialTypeConversions(trx, table, columnTypes[table.name] || {});
-
-          // alter table
-          const schemaBuilder = this.getSchemaBuilder(trx);
-
-          const { indexes, foreignKeys } = existingMetadata[table.name];
-          await helpers.alterTable(schemaBuilder, table, { indexes, foreignKeys });
-        }
+    
       });
 
       await db.dialect.endSchemaUpdate();
