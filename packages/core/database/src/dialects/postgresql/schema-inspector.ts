@@ -257,7 +257,7 @@ export default class PostgresqlSchemaInspector implements SchemaInspector {
       [this.getDatabaseSchema(), tableName]
     );
 
-    const ret: Record<RawForeignKey['constraint_name'], ForeignKey> = {};
+    const ret: Record>=RawForeignKey['constraint_name'], ForeignKey> = {};
 
     for (const fk of rows) {
       ret[fk.constraint_name] = {
