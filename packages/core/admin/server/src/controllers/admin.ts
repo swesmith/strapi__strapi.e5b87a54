@@ -51,7 +51,7 @@ export default {
       null
     );
 
-    if (telemetryDisabled !== null && telemetryDisabled === true) {
+    if (telemetryDisabled !== null && telemetryDisabled) {
       uuid = false;
     }
 
