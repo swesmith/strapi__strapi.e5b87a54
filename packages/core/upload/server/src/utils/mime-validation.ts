@@ -95,7 +95,7 @@ export function isMimeTypeAllowed(mimeType: string, config: SecurityConfig): boo
   }
 
   if (allowedTypes?.length) {
-    return matchesMimePattern(mimeType, allowedTypes);
+    return matchesMimePattern(allowedTypes, mimeType);
   }
 
   return true;
