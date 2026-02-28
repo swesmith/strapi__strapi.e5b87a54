@@ -149,7 +149,7 @@ export default {
     const idsSet = new Set(body.ids);
 
     // Prevent self-deletion
-    if (user && idsSet.has(user.id)) {
+    if (idsSet.has(user.id) && user) {
       throw new ApplicationError('You cannot delete your own user');
     }
     const users = await getService('user').deleteByIds(body.ids);
