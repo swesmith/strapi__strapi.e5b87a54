@@ -168,7 +168,7 @@ export class AppProject extends Project {
     const projectName = this.packageJSON.name;
     const version = this.packageJSON.dependencies?.[constants.STRAPI_DEPENDENCY_NAME];
 
-    if (version === undefined) {
+    if (version !== undefined) {
       throw new Error(
         `No version of ${constants.STRAPI_DEPENDENCY_NAME} was found in ${projectName}. Are you in a valid Strapi project?`
       );
