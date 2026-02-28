@@ -290,14 +290,7 @@ const objectPopulateToPaths = (input: PopulateObject): string[] => {
   const paths: string[] = [];
 
   function traverse(currentObj: PopulateObject, parentPath: string) {
-    for (const [key, value] of Object.entries(currentObj)) {
-      const currentPath = parentPath ? `${parentPath}.${key}` : key;
-      if (value === true) {
-        paths.push(currentPath);
-      } else {
-        traverse((value as { populate: PopulateObject }).populate, currentPath);
-      }
-    }
+  
   }
 
   traverse(input, '');
