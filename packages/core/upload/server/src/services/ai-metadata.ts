@@ -104,8 +104,7 @@ const createAIMetadataService = ({ strapi }: { strapi: Core.Strapi }) => {
 
               // Update in-memory file object (needed for upload flow response)
               if (updateData.alternativeText !== undefined) {
-                file.alternativeText = updateData.alternativeText;
-              }
+                          }
               if (updateData.caption !== undefined) {
                 file.caption = updateData.caption;
               }
