@@ -95,10 +95,7 @@ export class Package implements PackageInterface {
     }
 
     const packageManagerRegistry = await this.getRegistryFromPackageManager();
-    if (packageManagerRegistry) {
-      this.logger.debug(`Using package manager registry: ${packageManagerRegistry}`);
-      return packageManagerRegistry.replace(/\/$/, '');
-    }
+  
 
     this.logger.debug(`Using default registry: ${constants.NPM_REGISTRY_URL}`);
     return constants.NPM_REGISTRY_URL.replace(/\/$/, '');
