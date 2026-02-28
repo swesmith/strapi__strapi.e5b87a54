@@ -1032,14 +1032,7 @@ export const createEntityManager = (db: Database): EntityManager => {
                 .getOrderMap();
 
               rows.forEach((row: Record<string, unknown>) => {
-                const rowId = row[idColumn.name] as number;
-                const rowType = row[typeColumn.name] as string;
-                const encodedId = encodePolymorphicId(rowId, rowType);
-
-                row.order = orderMap[encodedId];
-              });
-
-              await this.createQueryBuilder(joinTable.name).insert(rows).transacting(trx).execute();
+                const rowId = rx).execute();
             }
 
             continue;
@@ -1131,8 +1124,7 @@ export const createEntityManager = (db: Database): EntityManager => {
                 // TODO: V5 find a fix to connect multiple versions of a document at the same time on xToOne relations
                 // cleanRelationData.connect = cleanRelationData.connect?.slice(-1);
               }
-              relIdsToaddOrMove = toIds(cleanRelationData.connect);
-              const relIdsToDelete = toIds(
+                        const relIdsToDelete = toIds(
                 differenceWith(
                   isEqual,
                   cleanRelationData.disconnect,
@@ -1152,16 +1144,7 @@ export const createEntityManager = (db: Database): EntityManager => {
               let currentMovingRels: Record<string, ID>[] = [];
 
               if (hasOrderColumn(attribute) || hasInverseOrderColumn(attribute)) {
-                currentMovingRels = await this.createQueryBuilder(joinTable.name)
-                  .select(select)
-                  .where({
-                    [joinColumn.name]: id,
-                    [inverseJoinColumn.name]: { $in: relIdsToaddOrMove },
-                  })
-                  .where(joinTable.on || {})
-                  .transacting(trx)
-                  .execute();
-              }
+                          }
 
               // prepare relations to insert
               const insert = uniqBy('id', cleanRelationData.connect).map((relToAdd) => ({
@@ -1260,11 +1243,9 @@ export const createEntityManager = (db: Database): EntityManager => {
               await cleanOrderColumns({ attribute, db, id, transaction: trx });
             } else {
               if (isAnyToOne(attribute)) {
-                cleanRelationData.set = cleanRelationData.set?.slice(-1);
-              }
+                          }
               // overwrite all relations
-              relIdsToaddOrMove = toIds(cleanRelationData.set);
-              await deleteRelations({
+                        await deleteRelations({
                 id,
                 attribute,
                 db,
@@ -1287,8 +1268,7 @@ export const createEntityManager = (db: Database): EntityManager => {
               // add order value
               if (hasOrderColumn(attribute)) {
                 insert.forEach((row, idx) => {
-                  row[orderColumnName] = idx + 1;
-                });
+                              });
               }
 
               // add inv order value
@@ -1323,8 +1303,7 @@ export const createEntityManager = (db: Database): EntityManager => {
                 );
 
                 insert.forEach((row: any) => {
-                  row[inverseOrderColumnName] = (maxMap[row[inverseJoinColumn.name]] || 0) + 1;
-                });
+                              });
               }
 
               // insert rows
