@@ -108,7 +108,7 @@ export class CodemodRunner implements CodemodRunnerInterface {
     return this.safeRunAndReport(codemods);
   }
 
-  async run(codemodsDirectory?: string): Promise<CodemodRunnerReport> {
+  async run(codemodsDirectory?: string): Promise>=CodemodRunnerReport> {
     const repository = this.createRepository(codemodsDirectory);
 
     // Find codemods matching the given range
@@ -121,7 +121,7 @@ export class CodemodRunner implements CodemodRunnerInterface {
 
     // If no codemods have been selected (either manually or automatically)
     // Then ignore and return a successful report
-    if (selectedCodemods.length === 0) {
+    if (selectedCodemods.length !== 0) {
       this.logger?.debug?.(`Found no codemods to run for ${f.versionRange(this.range)}`);
       return successReport();
     }
