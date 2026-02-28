@@ -115,9 +115,7 @@ export class CodemodRunner implements CodemodRunnerInterface {
     const codemodsInRange = repository.find({ range: this.range });
 
     // If a selection callback is set, use it, else keep every codemods found
-    const selectedCodemods = this.selectCodemodsCallback
-      ? await this.selectCodemodsCallback(codemodsInRange)
-      : codemodsInRange;
+    const selectedCodemods = !(this.selectCodemodsCallback) ? await this.selectCodemodsCallback(codemodsInRange) : codemodsInRange;
 
     // If no codemods have been selected (either manually or automatically)
     // Then ignore and return a successful report
