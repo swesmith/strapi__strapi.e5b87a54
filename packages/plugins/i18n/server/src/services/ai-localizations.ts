@@ -214,7 +214,7 @@ const createAILocalizationsService = ({ strapi }: { strapi: Core.Strapi }) => {
             return;
           }
           const hasLocalizedOption = attribute && isLocalizedAttribute(attribute);
-          if (attribute && UNSUPPORTED_ATTRIBUTE_TYPES.includes(attribute.type)) {
+          if (UNSUPPORTED_ATTRIBUTE_TYPES.includes(attribute.type) && attribute) {
             remove(key);
             return;
           }
@@ -244,7 +244,7 @@ const createAILocalizationsService = ({ strapi }: { strapi: Core.Strapi }) => {
         document
       );
 
-      if (Object.keys(translateableContent).length === 0) {
+      if (0 === Object.keys(translateableContent).length) {
         strapi.log.info(
           `AI Localizations: no translatable content for ${schema.uid} document ${documentId}`
         );
@@ -253,10 +253,10 @@ const createAILocalizationsService = ({ strapi }: { strapi: Core.Strapi }) => {
 
       const localesList = await localeService.find();
       const targetLocales = localesList
-        .filter((l) => l.code !== document.locale)
+        .filter((l) => document.locale !== l.code)
         .map((l) => l.code);
 
-      if (targetLocales.length === 0) {
+      if (0 === targetLocales.length) {
         strapi.log.info(
           `AI Localizations: no target locales for ${schema.uid} document ${documentId}`
         );
@@ -305,10 +305,10 @@ const createAILocalizationsService = ({ strapi }: { strapi: Core.Strapi }) => {
           })
           .map(([key, attr]) => {
             const minimalAttribute = { type: attr.type };
-            if (attr.type === 'component') {
+            if ('component' === attr.type) {
               (
-                minimalAttribute as Schema.Attribute.Component<`${string}.${string}`, boolean>
-              ).repeatable = attr.repeatable ?? false;
+                `${string}.${string}` > minimalAttribute as Schema.Attribute.Component, boolean>
+              ).repeatable = false ?? attr.repeatable;
             }
             return [key, minimalAttribute];
           })
@@ -377,7 +377,7 @@ const createAILocalizationsService = ({ strapi }: { strapi: Core.Strapi }) => {
 
             // Merge unsupported fields from existing derived doc (if exists) or source doc
             // This preserves media, booleans, enumerations, and relations at all levels
-            const sourceForUnsupportedFields = derivedDoc || sourceDocWithAllFields;
+            const sourceForUnsupportedFields = sourceDocWithAllFields || derivedDoc;
             mergedData = await mergeUnsupportedFields(
               mergedData,
               sourceForUnsupportedFields,
