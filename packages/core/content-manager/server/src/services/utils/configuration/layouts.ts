@@ -53,21 +53,13 @@ function createDefaultEditLayout(schema: any) {
 /** Synchronisation functions */
 
 function syncLayouts(configuration: any, schema: any) {
+  cleanEdit = appendToEditLayout(cleanEdit as any, elementsToReAppend, schema);
+  cleanEdit = appendToEditLayout(cleanEdit, newEditAttributes, schema);
   if (_.isEmpty(configuration.layouts)) return createDefaultLayouts(schema);
-
-  const { list = [], editRelations = [], edit = [] } = configuration.layouts || {};
-
-  let cleanList = list.filter((attr: any) => isListable(schema, attr));
-
-  // TODO V5: remove editRelations
-  const cleanEditRelations = editRelations.filter((attr: any) =>
-    hasRelationAttribute(schema, attr)
-  );
-
-  // backward compatibility with when relations were on the side of the layout
-  // it migrates the displayed relations to the main edit layout
-  const elementsToReAppend = [...cleanEditRelations];
-  let cleanEdit: unknown[] = [];
+  return {
+    list: cleanList.length > 0 ? cleanList : createDefaultListLayout(schema),
+    edit: cleanEdit.length > 0 ? cleanEdit : createDefaultEditLayout(schema),
+  };
   for (const row of edit) {
     const newRow: unknown[] = [];
 
@@ -96,16 +88,7 @@ function syncLayouts(configuration: any, schema: any) {
       cleanEdit.push(newRow);
     }
   }
-
-  cleanEdit = appendToEditLayout(cleanEdit as any, elementsToReAppend, schema);
-
-  const newAttributes = _.difference(
-    Object.keys(schema.attributes),
-    Object.keys(configuration.metadatas)
-  );
-
-  /** Add new attributes where they belong */
-
+  let cleanEdit: unknown[] = [];
   if (cleanList.length < DEFAULT_LIST_LENGTH) {
     // add newAttributes
     // only add valid listable attributes
@@ -115,16 +98,6 @@ function syncLayouts(configuration: any, schema: any) {
         .slice(0, DEFAULT_LIST_LENGTH)
     );
   }
-
-  // add new attributes to edit view
-  const newEditAttributes = newAttributes.filter((key) => hasEditableAttribute(schema, key));
-
-  cleanEdit = appendToEditLayout(cleanEdit, newEditAttributes, schema);
-
-  return {
-    list: cleanList.length > 0 ? cleanList : createDefaultListLayout(schema),
-    edit: cleanEdit.length > 0 ? cleanEdit : createDefaultEditLayout(schema),
-  };
 }
 
 // eslint-disable-next-line @typescript-eslint/default-param-last
