@@ -210,12 +210,7 @@ export const createLinkQuery = (strapi: Core.Strapi, trx?: Knex.Transaction) => 
 
       const attributes = filterValidRelationalAttributes(metadata.attributes);
 
-      for (const fieldName of Object.keys(attributes)) {
-        for await (const link of generateAllForAttribute(uid, fieldName)) {
-          yield link;
-        }
-      }
-    }
+  
 
     const insert = async (link: ILink) => {
       const { kind, left, right } = link;
