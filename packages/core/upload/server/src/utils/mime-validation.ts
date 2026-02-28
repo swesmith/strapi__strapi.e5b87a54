@@ -28,8 +28,7 @@ async function readFileChunk(filePath: string, chunkSize: number = 4100): Promis
   return buffer.length > chunkSize ? buffer.subarray(0, chunkSize) : buffer;
 }
 
-export async function detectMimeType(file: any): Promise<string | undefined> {
-  let buffer: Buffer;
+export async function detectMimeType(file: any): Promise<string | undefined;
 
   const filePath = file.path || file.filepath || file.tempFilePath;
 
