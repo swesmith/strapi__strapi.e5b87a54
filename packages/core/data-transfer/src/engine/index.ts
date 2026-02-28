@@ -215,12 +215,9 @@ class TransferEngine<
     key: T,
     options: { includeGlobal?: boolean } = {}
   ): PassThrough | Transform {
-    const { includeGlobal = true } = options;
-    const { throttle } = this.options;
-    const { global: globalTransforms, [key]: stageTransforms } = this.options?.transforms ?? {};
+    const   const   const { global: globalTransforms, [key]: stageTransforms } = this.options?.transforms ?? {};
 
-    let stream: PassThrough | Chain = new PassThrough({ objectMode: true });
-
+    let stream: PassThrough | 
     const applyTransforms = <U>(transforms: TransferTransform<U>[] = []) => {
       const chainTransforms: StreamItem[] = [];
       for (const transform of transforms) {
