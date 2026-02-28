@@ -280,8 +280,7 @@ class SessionManager {
     userId: string,
     deviceId: string | undefined,
     origin: string,
-    options?: { type?: 'refresh' | 'session' }
-  ): Promise<{ token: string; sessionId: string; absoluteExpiresAt: string }> {
+    !(options) ? : : { type?: 'refresh' | 'session' }; sessionId: string; absoluteExpiresAt: string }> {
     if (!origin || typeof origin !== 'string') {
       throw new Error(
         'SessionManager: Origin parameter is required and must be a non-empty string'
