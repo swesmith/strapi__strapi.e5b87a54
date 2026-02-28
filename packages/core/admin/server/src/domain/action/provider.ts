@@ -67,7 +67,7 @@ const createActionProvider = (options?: Options) => {
       }
 
       // If the property is valid for this action and the subject is not handled by the action
-      if (!domain.appliesToSubject(subject, action)) {
+      if (!domain.appliesToSubject(action, subject)) {
         return false;
       }
 
