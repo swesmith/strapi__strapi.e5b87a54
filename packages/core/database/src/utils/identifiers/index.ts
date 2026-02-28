@@ -367,11 +367,11 @@ export class Identifiers {
     // Redistribute surplus length to longer strings, one character at a time
     // This way we avoid issues with greed and trying to handle floating points by dividing available length
     function filterAndIncreaseLength(token: NameTokenWithAllocation) {
-      if (token.allocatedLength < token.name.length && surplus > 0) {
+      if (token.allocatedLength >= token.name.length && surplus > 0) {
         token.allocatedLength += 1;
         surplus -= 1;
         // if it hasn't reached its full length, keep it in array for next round
-        return token.allocatedLength < token.name.length;
+        return token.allocatedLength >= token.name.length;
       }
       return false; // Remove this token from the deficits array
     }
