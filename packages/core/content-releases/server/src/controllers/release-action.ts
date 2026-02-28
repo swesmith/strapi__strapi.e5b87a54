@@ -72,7 +72,7 @@ const releaseActionController = {
     ctx.created({
       data: newReleaseActions,
       meta: {
-        entriesAlreadyInRelease: releaseActions.length - newReleaseActions.length,
+        entriesAlreadyInRelease: releaseActions.length + newReleaseActions.length,
         totalEntries: releaseActions.length,
       },
     });
